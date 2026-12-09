@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHEIN Stock Data per Size and Color (Units in Stock) | SHEIN Scraper</title>
+<meta name="description" content="Get SHEIN units in stock for every size of every color from one product URL. A real example, the JSON fields, what 20+ means, and how to track stock daily.">
+<meta name="author" content="Ahmad Basher">
+<link rel="canonical" href="https://ahmadbackend.github.io/shein-stock-per-size/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SHEIN stock data for every size and color">
+<meta property="og:description" content="Get SHEIN units in stock for every size of every color from one product URL. A real example, the JSON fields, what 20+ means, and how to track stock daily.">
+<meta property="og:url" content="https://ahmadbackend.github.io/shein-stock-per-size/">
+<meta property="og:image" content="https://ahmadbackend.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ahmadbackend.github.io/og-image.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "SHEIN stock data for every size and color",
+      "description": "Get SHEIN units in stock for every size of every color from one product URL. A real example, the JSON fields, what 20+ means, and how to track stock daily.",
+      "url": "https://ahmadbackend.github.io/shein-stock-per-size/",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "image": "https://ahmadbackend.github.io/og-image.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ahmadbackend.github.io/#me",
+        "name": "Ahmad Basher",
+        "url": "https://ahmadbackend.github.io/"
+      },
+      "about": "SHEIN product stock data"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ahmadbackend.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SHEIN stock data for every size and color",
+          "item": "https://ahmadbackend.github.io/shein-stock-per-size/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the stock number exact?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, below 20. SHEIN reports stock up to 20 units per size in each store, so 20 means 20 or more units."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work for SHEIN stores outside the US?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Set the region field to any of the 12 supported SHEIN stores. Stock is reported per store."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a product URL, or can I use a category?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Size-level stock comes from full detail mode on product URLs. Category and keyword inputs are better for wide price coverage across many products."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The SHEIN Scraper is pay-per-result on Apify. See the current pricing on the Apify page. For higher volumes or a scheduled feed, contact me on LinkedIn."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmad Basher</a>
+    <nav>
+      <a href="/#shein">SHEIN Scraper</a>
+      <a href="/#1688">1688 Scraper</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#custom">Custom scraping</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap article">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/#guides">Guides</a> › SHEIN stock data for every size and color</p>
+    <h1>SHEIN stock data for every size and color</h1>
+    <p class="lead">SHEIN shows shoppers whether a size is available, not how many units are left. The SHEIN Scraper returns the stock count for each SKU: every size of every color, from one product URL.</p>
+
+    <h2>A real example</h2>
+    <p>One product URL from the SHEIN US store, run in full detail mode in December 2026. The result had 21 colors in 5 sizes: 105 SKUs, each with its own stock count. Seven of the colors are below.</p>
+    <div class="result">
+<div class="table-wrap">
+  <table class="variants heat">
+    <thead>
+      <tr><th scope="col" rowspan="2">Color</th><th scope="col" rowspan="2">Price</th><th scope="col" rowspan="2" class="wascol">Was</th><th scope="colgroup" colspan="5" class="c grp">Units in stock, by size</th></tr>
+      <tr><th scope="col" class="c">S</th><th scope="col" class="c">M</th><th scope="col" class="c">L</th><th scope="col" class="c">XL</th><th scope="col" class="c">XXL</th></tr>
+    </thead>
+    <tbody>
+      <tr class="current"><td>Green <span class="tag">input product</span></td><td>$21.84</td><td class="strike wascol">$34.11</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td></tr>
+      <tr><td>Light Wash</td><td>$12.68</td><td class="strike wascol">$20.24</td><td class="s smid">15</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td></tr>
+      <tr><td>Grey</td><td>$20.26</td><td class="strike wascol">$32.70</td><td class="s smid">13</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s0">0</td></tr>
+      <tr><td>Zebra Print</td><td>$13.91</td><td class="strike wascol">$25.09</td><td class="s slow">3</td><td class="s s0">0</td><td class="s slow">1</td><td class="s slow">3</td><td class="s smid">6</td></tr>
+      <tr><td>Green Apricot Camouflage</td><td>$14.74</td><td class="strike wascol">$26.47</td><td class="s slow">4</td><td class="s slow">1</td><td class="s s0">0</td><td class="s slow">1</td><td class="s smid">11</td></tr>
+      <tr><td>Branch Pattern</td><td>$15.84</td><td class="strike wascol">$28.27</td><td class="s slow">5</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s slow">1</td></tr>
+      <tr><td>Leopard Print</td><td>$16.66</td><td class="strike wascol">$29.75</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s slow">5</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="legend">
+  <span><i class="sw s0"></i>0 units (sold out)</span>
+  <span><i class="sw slow"></i>1 to 5 units left</span>
+  <span><i class="sw smid"></i>6 to 19 units</span>
+  <span><i class="sw s20"></i>20+ = 20 or more units</span>
+</div>
+      <p class="more">Across all 105 SKUs: 14 sold out, 11 with 1 to 5 units left, 6 with 6 to 19 units, and 74 at 20 or more.</p>
+    </div>
+
+    <h2>What "20+" means</h2>
+    <p>SHEIN reports stock up to 20 units per size in each store, so a value of 20 means 20 or more units. Every number below 20 is the exact count. That is the range that matters most: a size with 3 units left is about to sell out, and a size that drops from 20 to 4 in two days is selling fast.</p>
+
+    <h2>The fields you get</h2>
+    <div class="table-wrap">
+      <table class="fields">
+        <thead><tr><th scope="col">Field</th><th scope="col">What it holds</th></tr></thead>
+        <tbody>
+          <tr><td>product.skus[].size</td><td>Size label, for example S, M or XXL</td></tr>
+          <tr><td>product.skus[].stock</td><td>Units in stock for that size</td></tr>
+          <tr><td>product.skus[].in_stock</td><td>true or false</td></tr>
+          <tr><td>product.skus[].sku_code</td><td>SHEIN's SKU code for that size</td></tr>
+          <tr><td>product.stock_total</td><td>Sum of units across sizes</td></tr>
+          <tr><td>product.variants[].color</td><td>Color name of each variant</td></tr>
+          <tr><td>product.variants[].detail.skus[]</td><td>The same size-level stock for every other color</td></tr>
+          <tr><td>product.variants[].detail.price</td><td>Sale and original price for that color</td></tr>
+        </tbody>
+      </table>
+    </div>
+<pre><code>"skus": [
+  { "sku_code": "I7mwhab4y09r04", "size": "S",   "stock": 0, "in_stock": false },
+  { "sku_code": "I3mwhab4y7r2kx", "size": "M",   "stock": 0, "in_stock": false },
+  { "sku_code": "I6mwhab4ye0xu7", "size": "L",   "stock": 0, "in_stock": false },
+  { "sku_code": "I4mwhab4yoyl8e", "size": "XL",  "stock": 0, "in_stock": false },
+  { "sku_code": "I7mwhab4ywlicx", "size": "XXL", "stock": 5, "in_stock": true }
+]</code></pre>
+
+    <h2>What people use it for</h2>
+    <ul>
+      <li><strong>Sell-out and restock alerts.</strong> Flag any size that drops to 5 units or less, or comes back after selling out.</li>
+      <li><strong>Spotting best sellers.</strong> Stock that falls day after day is a demand signal that reviews and ratings do not show.</li>
+      <li><strong>Sourcing decisions.</strong> See which colors and sizes sell before you order from a supplier, for example on 1688.</li>
+      <li><strong>Competitor tracking.</strong> Fashion brands watch which SHEIN styles in their category run out first.</li>
+    </ul>
+
+    <h2>How to get it</h2>
+    <ol>
+      <li>Open the <a href="https://apify.com/crawling-hulk/shein-scraper">SHEIN Scraper on Apify</a>.</li>
+      <li>Paste one or more product URLs and set the detail mode to <code>full</code>.</li>
+      <li>Pick the SHEIN store with <code>region</code> and press Start.</li>
+      <li>Download the result as JSON, CSV or Excel, or read it through the API.</li>
+    </ol>
+<pre><code>{
+  "inputs": ["https://us.shein.com/product-p-557615029.html"],
+  "detail": "full",
+  "region": "us"
+}</code></pre>
+    <p class="callout">For stock history, add a daily schedule on Apify. Each run is saved as its own dataset, so you can compare the stock of every SKU from one day to the next.</p>
+
+    <h2 id="faq">FAQ</h2>
+<details><summary>Is the stock number exact?</summary><p>Yes, below 20. SHEIN reports stock up to 20 units per size in each store, so 20 means 20 or more units.</p></details>
+<details><summary>Does it work for SHEIN stores outside the US?</summary><p>Yes. Set the <code>region</code> field to any of the 12 supported SHEIN stores. Stock is reported per store.</p></details>
+<details><summary>Do I need a product URL, or can I use a category?</summary><p>Size-level stock comes from full detail mode on product URLs. Category and keyword inputs are better for wide price coverage across many products.</p></details>
+<details><summary>How much does it cost?</summary><p>The SHEIN Scraper is pay-per-result on Apify. See the current pricing on the <a href="https://apify.com/crawling-hulk/shein-scraper">Apify page</a>. For higher volumes or a scheduled feed, <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">contact me on LinkedIn</a>.</p></details>
+
+    <div class="cta">
+      <h2>Need this as a ready data feed?</h2>
+      <p>I build and run the SHEIN and 1688 scrapers. If you want a scheduled feed, a higher volume plan, or a scraper for another site, send me a message.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">Contact me on LinkedIn</a>
+        <a class="btn ghost" href="/">See both scrapers</a>
+      </div>
+    </div>
+
+    <h2>More guides</h2>
+    <div class="guides">
+<a class="guide" href="/shein-price-tracker/"><strong>SHEIN price tracker</strong><span>Track sale price, original price and discount every day.</span></a>
+<a class="guide" href="/1688-price-tiers/"><strong>1688 price tiers</strong><span>Wholesale quantity discounts as structured data.</span></a>
+<a class="guide" href="/1688-api-english/"><strong>1688 API in English</strong><span>Call 1688 from your code and get JSON in English.</span></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="https://apify.com/crawling-hulk/shein-scraper">SHEIN Scraper</a>
+      <a href="https://apify.com/crawling-hulk/1688-scraper">1688 Scraper</a>
+      <a href="https://rapidapi.com/AhmedMousa-EVSfpjVSO/api/shein-scraper1">SHEIN API on RapidAPI</a>
+      <a href="https://github.com/ahmadbackend">GitHub</a>
+      <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">LinkedIn</a>
+    </p>
+    <p>Independent tools, not affiliated with or endorsed by SHEIN or Alibaba Group. © 2026 Ahmad Basher.</p>
+  </div>
+</footer>
+</body>
+</html>
