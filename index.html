@@ -25,7 +25,8 @@
       "url": "https://ahmadbackend.github.io/",
       "sameAs": [
         "https://github.com/ahmadbackend",
-        "https://apify.com/crawling-hulk"
+        "https://apify.com/crawling-hulk",
+        "https://www.linkedin.com/in/ahmad-basher-5280bb385/"
       ]
     },
     {
@@ -64,7 +65,7 @@
         {
           "@type": "Question",
           "name": "How much does it cost?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Both actors are pay-per-result on Apify, from $5.00 per 1,000 results. Apify's free plan includes monthly usage credit, which is enough to test them." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Both actors are pay-per-result on Apify, from $5.00 per 1,000 results. Apify's free plan includes monthly usage credit, which is enough to test them. For a custom plan, such as higher volumes or a scheduled data feed, contact Ahmad Basher on LinkedIn." }
         },
         {
           "@type": "Question",
@@ -123,6 +124,8 @@
   h2 { font-size: 30px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; }
   .section-lead { color: var(--muted); margin: 0 0 28px; max-width: 700px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .grid > * { min-width: 0; }
+  .grid h3 { font-size: 18px; margin: 0 0 10px; }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 28px;
     display: flex; flex-direction: column;
@@ -198,7 +201,7 @@
             <li>Ratings, images, category and product URL</li>
             <li>Export to Excel, CSV or JSON, or call it from your code</li>
           </ul>
-          <p class="tip">Tip: a category URL is the fastest input. A 3-product category run finishes in about 3 seconds.</p>
+          <p class="tip">Tip: a category URL is the fastest input.</p>
           <div class="btns">
             <a class="btn primary" href="https://apify.com/crawling-hulk/shein-scraper">Open on Apify</a>
             <a class="btn ghost" href="https://rapidapi.com/AhmedMousa-EVSfpjVSO/api/shein-scraper1">Use via RapidAPI</a>
@@ -252,6 +255,50 @@
       </table>
     </section>
 
+    <section aria-labelledby="examples">
+      <h2 id="examples">Example output</h2>
+      <p class="section-lead">Real results from recent runs, one product from each scraper. Every row comes back in this shape, ready for Excel, CSV, JSON or your database.</p>
+      <div class="grid">
+        <div>
+          <h3>SHEIN Scraper: category URL input</h3>
+<pre><code>{
+  "goods_id": "572079260",
+  "name": "Chicsale Women's Light Wash Skinny High Stretch Butt Lifting Jeans Casual",
+  "url": "https://us.shein.com/Chicsale-Women-s-Light-Wash-Skinny-High-Stretch-Butt-Lifting-Jeans-Casual-p-572079260.html",
+  "image": "https://img.ltwebstatic.com/v4/j/spmp/2026/09/30/9b/1790754106fff2d9e8a3dc84e46e7059d030dc1c0a_thumbnail_405x552.jpg",
+  "price": {
+    "sale":   { "amount": "12.68", "usd_amount": "12.68" },
+    "retail": { "amount": "20.24", "usd_amount": "20.24" },
+    "discount_percent": "37"
+  },
+  "cat_id": "1934",
+  "category_name": "Women Jeans",
+  "in_stock": true,
+  "rating": "4.27",
+  "review_count": 698
+}</code></pre>
+        </div>
+        <div>
+          <h3>1688 Scraper: keyword input</h3>
+<pre><code>{
+  "title": "American Retro Jeans Men's 2025 New Loose Trendy High Street Washed Casual Versatile Small Straight Pants",
+  "price_formatted": "$5.96",
+  "price_value": 5.96,
+  "price_currency": "USD",
+  "price_cny": 38.8,
+  "moq": "1",
+  "sales": "400+ sold",
+  "supplier_name": "Jieyang Jiedong Xinheng Town Rongsheng Clothing Factory (Individual Business)",
+  "supplier_rating": 4.7,
+  "offer_id": "989839737533",
+  "image": "https://cbu01.alicdn.com/img/ibank/O1CN01q8Dlff22eSzQmi11g_!!2219953937145-0-cib.jpg",
+  "product_url": "https://detail.1688.com/offer/989839737533.html"
+}</code></pre>
+        </div>
+      </div>
+      <p class="section-lead">The SHEIN example is trimmed for space. Its full detail mode adds live price and stock data for each product.</p>
+    </section>
+
     <section aria-labelledby="api">
       <h2 id="api">Call it from your code</h2>
       <p class="section-lead">Both scrapers run through the Apify API, so you can start a run and fetch the results with one request. Replace the token with your own Apify API token.</p>
@@ -273,7 +320,7 @@
         </ul>
         <p>Delivered as code, a scheduled pipeline, an API or a Google Sheet. Stack: Python, FastAPI, Django, Celery, Redis, PostgreSQL, Docker, AWS.</p>
         <div class="btns">
-          <a class="btn primary" href="https://apify.com/crawling-hulk">Contact me on Apify</a>
+          <a class="btn primary" href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">Contact me on LinkedIn</a>
           <a class="btn ghost" href="https://github.com/ahmadbackend">GitHub</a>
         </div>
       </div>
@@ -291,7 +338,7 @@
       </details>
       <details>
         <summary>How much does it cost?</summary>
-        <p>Both scrapers are pay-per-result on Apify, from $5.00 per 1,000 results. Apify's free plan includes monthly usage credit, which is enough to test them.</p>
+        <p>Both scrapers are pay-per-result on Apify, from $5.00 per 1,000 results. Apify's free plan includes monthly usage credit, which is enough to test them. Need a custom plan, such as higher volumes or a scheduled data feed? <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">Contact me on LinkedIn</a>.</p>
       </details>
       <details>
         <summary>Which input is fastest for SHEIN?</summary>
@@ -299,7 +346,7 @@
       </details>
       <details>
         <summary>Can you build a scraper for another site?</summary>
-        <p>Yes. I build custom scrapers and data feeds, including for sites with bot protection or logins. Reach me through my Apify profile.</p>
+        <p>Yes. I build custom scrapers and data feeds, including for sites with bot protection or logins. <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">Contact me on LinkedIn</a>.</p>
       </details>
     </section>
 
@@ -313,7 +360,9 @@
       <a href="https://apify.com/crawling-hulk/1688-scraper">1688 Scraper</a>
       <a href="https://rapidapi.com/AhmedMousa-EVSfpjVSO/api/shein-scraper1">SHEIN API on RapidAPI</a>
       <a href="https://github.com/ahmadbackend">GitHub</a>
+      <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">LinkedIn</a>
     </p>
+    <p>Need a custom plan? <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">Contact me on LinkedIn</a>.</p>
     <p>Independent tools, not affiliated with or endorsed by SHEIN or Alibaba Group. © 2026 Ahmad Basher.</p>
   </div>
 </footer>
