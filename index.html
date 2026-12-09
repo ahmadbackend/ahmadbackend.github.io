@@ -148,6 +148,31 @@
   .use { border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--card); }
   .use strong { display: block; margin-bottom: 4px; }
   .use span { color: var(--muted); font-size: 15px; }
+  .result { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05); }
+  .result-head { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pill { font-size: 13px; font-weight: 600; color: var(--accent); background: #e6f2ef; border-radius: 999px; padding: 4px 10px; }
+  .result-title { font-size: 21px; line-height: 1.3; margin: 0 0 12px; }
+  .price-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .now { font-size: 34px; font-weight: 700; letter-spacing: -0.01em; }
+  .was { font-size: 18px; color: var(--muted); text-decoration: line-through; }
+  .off { font-size: 15px; font-weight: 700; color: #b42318; background: #fde8e6; border-radius: 6px; padding: 2px 8px; }
+  .stock { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .stock.in { color: #0b6b3a; background: #e3f5ea; }
+  .stock.out { color: #b42318; background: #fde8e6; }
+  .meta-row { display: flex; gap: 22px; flex-wrap: wrap; font-size: 15px; color: var(--muted); margin-bottom: 20px; }
+  .meta-row strong { color: var(--text); margin-right: 4px; }
+  .chip { display: inline-block; border: 1px solid var(--line); border-radius: 6px; padding: 0 7px; margin-right: 4px; font-size: 13px; color: var(--text); background: var(--bg); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table.variants th, table.variants td { white-space: nowrap; }
+  table.variants tr:last-child td { border-bottom: 0; }
+  table.variants tr.current td { background: #f3faf8; font-weight: 600; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+  .strike { color: var(--muted); text-decoration: line-through; }
+  .tag { font-size: 11px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; }
+  .more { font-size: 15px; color: var(--muted); margin: 12px 0 6px; }
+  details.raw { border-bottom: 0; padding: 6px 0 0; }
+  details.raw pre { margin-top: 12px; }
+  .small { font-size: 15px; margin-top: 14px; }
   details { border-bottom: 1px solid var(--line); padding: 14px 0; }
   summary { cursor: pointer; font-weight: 600; }
   details p { color: var(--muted); margin: 10px 0 0; }
@@ -256,47 +281,78 @@
     </section>
 
     <section aria-labelledby="examples">
-      <h2 id="examples">Example output</h2>
-      <p class="section-lead">Real results from recent runs, one product from each scraper. Every row comes back in this shape, ready for Excel, CSV, JSON or your database.</p>
-      <div class="grid">
-        <div>
-          <h3>SHEIN Scraper: category URL input</h3>
+      <h2 id="examples">One product URL in, every variant out</h2>
+      <p class="section-lead">A real run of the SHEIN Scraper in full detail mode. One product URL returned all 21 color variants, each with its own SKU, price and stock status, plus the size range. This is the data most SHEIN scrapers leave out.</p>
+
+      <div class="result">
+        <div class="result-head">
+          <span class="pill">Input: 1 product URL</span>
+          <span class="pill">Output: 21 variants</span>
+          <span class="pill">US store</span>
+        </div>
+        <h3 class="result-title">Chicsale Women's Light Wash Skinny High Stretch Butt Lifting Jeans Casual</h3>
+        <div class="price-row">
+          <span class="now">$12.68</span>
+          <span class="was">$20.24</span>
+          <span class="off">-37%</span>
+          <span class="stock in">In stock</span>
+        </div>
+        <div class="meta-row">
+          <span><strong>SKU</strong> sz260813151269043110659</span>
+          <span><strong>Goods ID</strong> 572079260</span>
+          <span><strong>Sizes</strong> <span class="chip">S</span><span class="chip">M</span><span class="chip">L</span><span class="chip">XL</span><span class="chip">XXL</span></span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="variants">
+            <thead>
+              <tr><th scope="col">Color</th><th scope="col">SKU</th><th scope="col">Price</th><th scope="col">Was</th><th scope="col">Stock</th></tr>
+            </thead>
+            <tbody>
+              <tr class="current"><td>Light Wash <span class="tag">this URL</span></td><td class="mono">sz260813151269043110659</td><td>$12.68</td><td class="strike">$20.24</td><td><span class="stock in">In stock</span></td></tr>
+              <tr><td>Medium Wash</td><td class="mono">sz260813151269043130510</td><td>$10.80</td><td class="strike">$17.24</td><td><span class="stock in">In stock</span></td></tr>
+              <tr><td>Dark Wash</td><td class="mono">sz260813151269043151579</td><td>$13.03</td><td class="strike">$20.80</td><td><span class="stock in">In stock</span></td></tr>
+              <tr><td>Black</td><td class="mono">sz260813151269043111384</td><td>$14.31</td><td class="strike">$21.22</td><td><span class="stock in">In stock</span></td></tr>
+              <tr><td>White</td><td class="mono">sz260813151269043186421</td><td>$14.79</td><td class="strike">$27.52</td><td><span class="stock in">In stock</span></td></tr>
+              <tr><td>Grey</td><td class="mono">sz260813151269043118936</td><td>$20.26</td><td class="strike">$32.70</td><td><span class="stock in">In stock</span></td></tr>
+              <tr><td>Green</td><td class="mono">sz260813151269043105088</td><td>$21.84</td><td class="strike">$34.11</td><td><span class="stock in">In stock</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="more">+ 14 more color variants in the same result, each with its own SKU, price and stock status.</p>
+
+        <details class="raw">
+          <summary>See the raw JSON</summary>
 <pre><code>{
   "goods_id": "572079260",
+  "goods_sn": "sz260813151269043110659",
   "name": "Chicsale Women's Light Wash Skinny High Stretch Butt Lifting Jeans Casual",
-  "url": "https://us.shein.com/Chicsale-Women-s-Light-Wash-Skinny-High-Stretch-Butt-Lifting-Jeans-Casual-p-572079260.html",
-  "image": "https://img.ltwebstatic.com/v4/j/spmp/2026/09/30/9b/1790754106fff2d9e8a3dc84e46e7059d030dc1c0a_thumbnail_405x552.jpg",
   "price": {
     "sale":   { "amount": "12.68", "usd_amount": "12.68" },
-    "retail": { "amount": "20.24", "usd_amount": "20.24" },
-    "discount_percent": "37"
+    "retail": { "amount": "20.24", "usd_amount": "20.24" }
   },
-  "cat_id": "1934",
-  "category_name": "Women Jeans",
   "in_stock": true,
-  "rating": "4.27",
-  "review_count": 698
+  "sizes": [{ "attr_name": "Size", "values": ["S", "M", "L", "XL", "XXL"] }],
+  "variant_count": 21,
+  "variants": [
+    {
+      "color": "Medium Wash",
+      "goods_sn": "sz260813151269043130510",
+      "goods_id": "572077417",
+      "detail": {
+        "price": {
+          "sale":   { "amount": "10.8" },
+          "retail": { "amount": "17.24" }
+        },
+        "in_stock": true
+      }
+    },
+    "... 20 more variants"
+  ]
 }</code></pre>
-        </div>
-        <div>
-          <h3>1688 Scraper: keyword input</h3>
-<pre><code>{
-  "title": "American Retro Jeans Men's 2025 New Loose Trendy High Street Washed Casual Versatile Small Straight Pants",
-  "price_formatted": "$5.96",
-  "price_value": 5.96,
-  "price_currency": "USD",
-  "price_cny": 38.8,
-  "moq": "1",
-  "sales": "400+ sold",
-  "supplier_name": "Jieyang Jiedong Xinheng Town Rongsheng Clothing Factory (Individual Business)",
-  "supplier_rating": 4.7,
-  "offer_id": "989839737533",
-  "image": "https://cbu01.alicdn.com/img/ibank/O1CN01q8Dlff22eSzQmi11g_!!2219953937145-0-cib.jpg",
-  "product_url": "https://detail.1688.com/offer/989839737533.html"
-}</code></pre>
-        </div>
+        </details>
       </div>
-      <p class="section-lead">The SHEIN example is trimmed for space. Its full detail mode adds live price and stock data for each product.</p>
+      <p class="section-lead small">Real run, December 2026. JSON trimmed for space. The 1688 Scraper returns the same kind of detail for wholesale offers: prices in your currency next to CNY, MOQ, sales, supplier and SKU IDs.</p>
     </section>
 
     <section aria-labelledby="api">
