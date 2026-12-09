@@ -215,6 +215,10 @@
   details { border-bottom: 1px solid var(--line); padding: 14px 0; }
   summary { cursor: pointer; font-weight: 600; }
   details p { color: var(--muted); margin: 10px 0 0; }
+  .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .guide { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; background: var(--card); text-decoration: none; color: var(--text); }
+  .guide strong { display: block; color: var(--accent); margin-bottom: 4px; }
+  .guide span { color: var(--muted); font-size: 15px; }
   .hire { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 32px; }
   .hire ul { padding-left: 20px; }
   footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
@@ -243,6 +247,7 @@
     <nav>
       <a href="#shein">SHEIN Scraper</a>
       <a href="#1688">1688 Scraper</a>
+      <a href="#guides">Guides</a>
       <a href="#custom">Custom scraping</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -517,6 +522,17 @@
   -H "Content-Type: application/json" \
   -d '{"inputs": ["https://us.shein.com/Women-Jeans-c-1934.html"], "region": "us", "maxItems": 20}'</code></pre>
       <p class="section-lead">For the 1688 Scraper, use <code>crawling-hulk~1688-scraper</code> in the same URL and the input shown on its Apify page.</p>
+    </section>
+
+    <section id="guides" aria-labelledby="guides-h">
+      <h2 id="guides-h">Guides</h2>
+      <p class="section-lead">How to get specific SHEIN and 1688 data, with real examples from the scrapers.</p>
+      <div class="guides">
+        <a class="guide" href="/shein-stock-per-size/"><strong>SHEIN stock per size</strong><span>Units in stock for every size of every color, from one product URL.</span></a>
+        <a class="guide" href="/shein-price-tracker/"><strong>SHEIN price tracker</strong><span>Track sale price, original price and discount every day.</span></a>
+        <a class="guide" href="/1688-price-tiers/"><strong>1688 price tiers</strong><span>Wholesale quantity discounts as structured data.</span></a>
+        <a class="guide" href="/1688-api-english/"><strong>1688 API in English</strong><span>Call 1688 from your code and get JSON in English.</span></a>
+      </div>
     </section>
 
     <section id="custom" aria-labelledby="custom-h">
