@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHEIN Scraper &amp; 1688 Scraper – Product, Price &amp; Stock Data APIs | Ahmad Basher</title>
-<meta name="description" content="SHEIN Scraper and 1688 Scraper on Apify: get SHEIN prices, discounts, variants and stock across 12 stores, and 1688.com wholesale prices, MOQ and suppliers in English. Export to Excel, CSV or JSON, or call the API.">
+<meta name="description" content="SHEIN Scraper and 1688 Scraper on Apify: get SHEIN prices, discounts, variants and stock per size across 12 stores, and 1688.com wholesale prices, stock per SKU, MOQ and suppliers in English. Export to Excel, CSV or JSON, or call the API.">
 <meta name="keywords" content="SHEIN scraper, SHEIN API, SHEIN product data, SHEIN price tracker, 1688 scraper, 1688 API, 1688.com data in English, Alibaba 1688 wholesale prices, Apify actor, web scraping, price monitoring, dropshipping sourcing">
 <meta name="author" content="Ahmad Basher">
 <link rel="canonical" href="https://ahmadbackend.github.io/">
@@ -35,7 +35,7 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Web",
       "url": "https://apify.com/crawling-hulk/shein-scraper",
-      "description": "Scrape SHEIN by keyword, category or product URL across 12 stores. Sale and original prices, discounts, USD price, variants, stock, ratings and product URLs.",
+      "description": "Scrape SHEIN by keyword, category or product URL across 12 stores. Sale and original prices, discounts, USD price, variants, stock per size, ratings and product URLs.",
       "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "USD", "description": "From $5.00 per 1,000 lite products" },
       "author": { "@id": "https://ahmadbackend.github.io/#me" }
     },
@@ -45,7 +45,7 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Web",
       "url": "https://apify.com/crawling-hulk/1688-scraper",
-      "description": "Scrape 1688.com in English. Search by keyword, category, offer ID or URL and get prices in USD, EUR, GBP, EGP and CNY, MOQ, sales, supplier and a clean product URL.",
+      "description": "Scrape 1688.com in English. Search by keyword, category, offer ID or URL and get prices, stock and price per SKU, quantity price tiers, MOQ, sales, supplier and a clean product URL.",
       "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "USD", "description": "From $5.00 per 1,000 listing results" },
       "author": { "@id": "https://ahmadbackend.github.io/#me" }
     },
@@ -60,7 +60,7 @@
         {
           "@type": "Question",
           "name": "Do I need a Chinese account or a VPN to get 1688.com data?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. The 1688 Scraper needs no Chinese account, VPN, browser, proxies or captcha solving. Results come back translated into English with prices converted to your currency." }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The 1688 Scraper needs no Chinese account, VPN, browser, proxies or captcha solving. Results come back translated into English. Search results can be priced in your currency; offer pages and SKU prices are in CNY." }
         },
         {
           "@type": "Question",
@@ -170,6 +170,37 @@
   .strike { color: var(--muted); text-decoration: line-through; }
   .tag { font-size: 11px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; }
   .more { font-size: 15px; color: var(--muted); margin: 12px 0 6px; }
+  .tabs > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .tabs > label { display: inline-block; padding: 10px 18px; margin: 0 6px 14px 0; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; font-size: 15px; cursor: pointer; background: var(--card); color: var(--muted); }
+  .tabs > input:checked + label { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .tabs > input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tabs .panel { display: none; }
+  #tab-shein:checked ~ #panel-shein, #tab-1688:checked ~ #panel-1688 { display: block; }
+  .split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 18px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--bg); }
+  .stat b { display: block; font-size: 26px; line-height: 1.1; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .stat.good b { color: #0b6b3a; } .stat.warn b { color: #a15c00; } .stat.bad b { color: #b42318; }
+  .muted { color: var(--muted); font-size: 15px; }
+  table.heat td.c, table.heat th.c, table.heat td.s { text-align: center; }
+  table.heat td.s { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 52px; border-left: 2px solid var(--card); }
+  .s0 { background: #fde8e6; color: #b42318; }
+  .slow { background: #fff1d6; color: #8a4b00; }
+  .smid { background: #e9f6ee; color: #0b6b3a; }
+  .s20 { background: #cdebd9; color: #075a30; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .bars { display: grid; gap: 8px; margin: 4px 0 22px; }
+  .bar { display: grid; grid-template-columns: 44px 1fr 56px; align-items: center; gap: 10px; font-size: 14px; }
+  .bar > span:first-child { color: var(--muted); font-weight: 600; }
+  .bar .track { height: 14px; background: var(--code); border-radius: 999px; overflow: hidden; }
+  .bar .track i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .bar b { text-align: right; font-variant-numeric: tabular-nums; }
+  .tiers { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 6px; background: var(--bg); }
+  .tiers-title { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+  .tier { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .tier b { font-variant-numeric: tabular-nums; }
   details.raw { border-bottom: 0; padding: 6px 0 0; }
   details.raw pre { margin-top: 12px; }
   .small { font-size: 15px; margin-top: 14px; }
@@ -183,6 +214,16 @@
   @media (max-width: 600px) {
     nav a { margin-left: 0; margin-right: 16px; }
     .hero { padding-top: 48px; }
+    .split { grid-template-columns: 1fr; }
+    .result { padding: 18px 14px; }
+    table.heat { font-size: 13px; }
+    table.heat th, table.heat td { padding: 8px 3px; }
+    table.heat { font-size: 12px; }
+    table.heat th:nth-child(3), table.heat td:nth-child(3) { display: none; }
+    table.heat td:first-child { white-space: normal; min-width: 84px; padding-left: 8px; }
+    table.heat td:nth-child(2) { font-size: 12px; }
+    table.heat td.s { min-width: 34px; }
+    table.heat .tag { display: inline-block; margin: 2px 0 0; }
   }
 </style>
 </head>
@@ -222,7 +263,7 @@
           <p>Get SHEIN product data by search keyword, category URL or product URL, across 12 SHEIN stores including the US, UK, EU, Mexico, Brazil, the Middle East and Japan.</p>
           <ul>
             <li>Sale price, original price, discount and price in USD</li>
-            <li>Color variants, sizes and stock</li>
+            <li>Stock count for every size of every color</li>
             <li>Ratings, images, category and product URL</li>
             <li>Export to Excel, CSV or JSON, or call it from your code</li>
           </ul>
@@ -238,7 +279,8 @@
           <p class="price">From $5.00 per 1,000 listing results</p>
           <p>Get product data from 1688.com, Alibaba's Chinese wholesale marketplace, in English. Search by keyword, browse a category, or look up one offer by ID or URL.</p>
           <ul>
-            <li>Prices in USD, EUR, GBP, EGP or CNY, next to the original CNY price</li>
+            <li>Stock and price for every SKU, plus quantity price tiers</li>
+            <li>Search results priced in USD, EUR, GBP, EGP or CNY; offer pages in CNY</li>
             <li>Minimum order quantity (MOQ) and sales count</li>
             <li>Supplier name and rating, offer and SKU IDs</li>
             <li>Main image, gallery and a clean product URL</li>
@@ -271,8 +313,8 @@
         </thead>
         <tbody>
           <tr><th scope="row">Input</th><td>Keyword, category URL or product URL</td><td>Keyword, category, offer ID or URL</td></tr>
-          <tr><th scope="row">Prices</th><td>Sale, original, discount, USD</td><td>USD, EUR, GBP, EGP or CNY, plus original CNY</td></tr>
-          <tr><th scope="row">Product detail</th><td>Variants, sizes, stock, ratings, images</td><td>MOQ, sales, SKU IDs, images</td></tr>
+          <tr><th scope="row">Prices</th><td>Sale, original, discount, USD</td><td>Search results in USD, EUR, GBP, EGP or CNY; offer pages in CNY</td></tr>
+          <tr><th scope="row">Product detail</th><td>Stock per size and color, variants, ratings, images</td><td>Stock and price per SKU, price tiers, MOQ, sales, images</td></tr>
           <tr><th scope="row">Seller data</th><td>Not applicable</td><td>Supplier name and rating</td></tr>
           <tr><th scope="row">Coverage</th><td>12 SHEIN stores</td><td>1688.com, translated to English</td></tr>
           <tr><th scope="row">Price</th><td>From $5.00 per 1,000 lite products</td><td>From $5.00 per 1,000 listing results</td></tr>
@@ -281,78 +323,182 @@
     </section>
 
     <section aria-labelledby="examples">
-      <h2 id="examples">One product URL in, every variant out</h2>
-      <p class="section-lead">A real run of the SHEIN Scraper in full detail mode. One product URL returned all 21 color variants, each with its own SKU, price and stock status, plus the size range. This is the data most SHEIN scrapers leave out.</p>
+      <h2 id="examples">Stock for every size of every color</h2>
+      <p class="section-lead">Most scrapers stop at "in stock". These two return the stock count for each SKU. Below are two real runs from December 2026: one SHEIN product URL and one 1688 offer URL.</p>
 
-      <div class="result">
-        <div class="result-head">
-          <span class="pill">Input: 1 product URL</span>
-          <span class="pill">Output: 21 variants</span>
-          <span class="pill">US store</span>
-        </div>
-        <h3 class="result-title">Chicsale Women's Light Wash Skinny High Stretch Butt Lifting Jeans Casual</h3>
-        <div class="price-row">
-          <span class="now">$12.68</span>
-          <span class="was">$20.24</span>
-          <span class="off">-37%</span>
-          <span class="stock in">In stock</span>
-        </div>
-        <div class="meta-row">
-          <span><strong>SKU</strong> sz260813151269043110659</span>
-          <span><strong>Goods ID</strong> 572079260</span>
-          <span><strong>Sizes</strong> <span class="chip">S</span><span class="chip">M</span><span class="chip">L</span><span class="chip">XL</span><span class="chip">XXL</span></span>
-        </div>
+      <div class="tabs">
+        <input type="radio" name="ex" id="tab-shein" checked>
+        <label for="tab-shein">SHEIN Scraper</label>
+        <input type="radio" name="ex" id="tab-1688">
+        <label for="tab-1688">1688 Scraper</label>
 
-        <div class="table-wrap">
-          <table class="variants">
-            <thead>
-              <tr><th scope="col">Color</th><th scope="col">SKU</th><th scope="col">Price</th><th scope="col">Was</th><th scope="col">Stock</th></tr>
-            </thead>
-            <tbody>
-              <tr class="current"><td>Light Wash <span class="tag">input product</span></td><td class="mono">sz260813151269043110659</td><td>$12.68</td><td class="strike">$20.24</td><td><span class="stock in">In stock</span></td></tr>
-              <tr><td>Medium Wash</td><td class="mono">sz260813151269043130510</td><td>$10.80</td><td class="strike">$17.24</td><td><span class="stock in">In stock</span></td></tr>
-              <tr><td>Dark Wash</td><td class="mono">sz260813151269043151579</td><td>$13.03</td><td class="strike">$20.80</td><td><span class="stock in">In stock</span></td></tr>
-              <tr><td>Black</td><td class="mono">sz260813151269043111384</td><td>$14.31</td><td class="strike">$21.22</td><td><span class="stock in">In stock</span></td></tr>
-              <tr><td>White</td><td class="mono">sz260813151269043186421</td><td>$14.79</td><td class="strike">$27.52</td><td><span class="stock in">In stock</span></td></tr>
-              <tr><td>Grey</td><td class="mono">sz260813151269043118936</td><td>$20.26</td><td class="strike">$32.70</td><td><span class="stock in">In stock</span></td></tr>
-              <tr><td>Green</td><td class="mono">sz260813151269043105088</td><td>$21.84</td><td class="strike">$34.11</td><td><span class="stock in">In stock</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="more">+ 14 more color variants in the same result, each with its own SKU, price and stock status.</p>
+        <!-- SHEIN -->
+        <div class="result panel" id="panel-shein">
+          <div class="result-head">
+            <span class="pill">Input: 1 product URL</span>
+            <span class="pill">21 colors × 5 sizes</span>
+            <span class="pill">105 SKUs with stock</span>
+            <span class="pill">US store</span>
+          </div>
 
-        <details class="raw">
-          <summary>See the raw JSON</summary>
+          <div class="split">
+            <div>
+              <h3 class="result-title">Chicsale Women's Camo Print Stretch Skinny Jeans Casual Daily</h3>
+              <div class="price-row">
+                <span class="now">$21.84</span>
+                <span class="was">$34.11</span>
+                <span class="off">-36%</span>
+              </div>
+              <div class="meta-row">
+                <span><strong>Goods ID</strong> 557615029</span>
+                <span><strong>SKU</strong> <span class="mono">sz260813151269043105088</span></span>
+              </div>
+            </div>
+            <div class="stats">
+              <div class="stat"><b>105</b><span>SKUs with a stock count</span></div>
+              <div class="stat bad"><b>14</b><span>sold out</span></div>
+              <div class="stat warn"><b>11</b><span>low, 1 to 5 left</span></div>
+              <div class="stat good"><b>74</b><span>at 20+</span></div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="variants heat">
+              <thead>
+                <tr><th scope="col">Color</th><th scope="col">Price</th><th scope="col">Was</th><th scope="col" class="c">S</th><th scope="col" class="c">M</th><th scope="col" class="c">L</th><th scope="col" class="c">XL</th><th scope="col" class="c">XXL</th></tr>
+              </thead>
+              <tbody>
+                <tr class="current"><td>Green <span class="tag">input product</span></td><td>$21.84</td><td class="strike">$34.11</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td></tr>
+                <tr><td>Light Wash</td><td>$12.68</td><td class="strike">$20.24</td><td class="s smid">15</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td></tr>
+                <tr><td>Dark Wash</td><td>$15.45</td><td class="strike">$24.62</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s smid">17</td></tr>
+                <tr><td>Grey</td><td>$20.26</td><td class="strike">$32.70</td><td class="s smid">13</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s0">0</td></tr>
+                <tr><td>Khaki</td><td>$19.40</td><td class="strike">$34.38</td><td class="s smid">11</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s0">0</td></tr>
+                <tr><td>Zebra Print</td><td>$13.91</td><td class="strike">$25.09</td><td class="s slow">3</td><td class="s s0">0</td><td class="s slow">1</td><td class="s slow">3</td><td class="s smid">6</td></tr>
+                <tr><td>Green Apricot Camouflage</td><td>$14.74</td><td class="strike">$26.47</td><td class="s slow">4</td><td class="s slow">1</td><td class="s s0">0</td><td class="s slow">1</td><td class="s smid">11</td></tr>
+                <tr><td>Green Light Apricot Camo</td><td>$11.35</td><td class="strike">$20.48</td><td class="s slow">3</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s slow">3</td></tr>
+                <tr><td>Branch Pattern</td><td>$15.84</td><td class="strike">$28.27</td><td class="s slow">5</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s slow">1</td></tr>
+                <tr><td>Leopard Print</td><td>$16.66</td><td class="strike">$29.75</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s slow">5</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="legend">
+            <span><i class="sw s0"></i>Sold out</span>
+            <span><i class="sw slow"></i>1 to 5 left</span>
+            <span><i class="sw smid"></i>6 to 19</span>
+            <span><i class="sw s20"></i>20+</span>
+          </div>
+          <p class="more">+ 11 more colors in the same result, each with its own SKU, price and stock per size. SHEIN reports stock up to 20 per size in each store, so 20 means 20 or more.</p>
+
+          <details class="raw">
+            <summary>See the raw JSON</summary>
 <pre><code>{
-  "goods_id": "572079260",
-  "goods_sn": "sz260813151269043110659",
-  "name": "Chicsale Women's Light Wash Skinny High Stretch Butt Lifting Jeans Casual",
+  "goods_id": "557615029",
+  "name": "Chicsale Women's Camo Print Stretch Skinny Jeans Casual Daily",
   "price": {
-    "sale":   { "amount": "12.68", "usd_amount": "12.68" },
-    "retail": { "amount": "20.24", "usd_amount": "20.24" }
+    "sale":   { "usd_amount": "21.84" },
+    "retail": { "usd_amount": "34.11" }
   },
-  "in_stock": true,
-  "sizes": [{ "attr_name": "Size", "values": ["S", "M", "L", "XL", "XXL"] }],
+  "stock_total": 100,
+  "skus": [
+    { "sku_code": "I5msr6tmeke5bi", "size": "S", "stock": 20, "in_stock": true },
+    "... 4 more sizes"
+  ],
   "variant_count": 21,
   "variants": [
     {
-      "color": "Medium Wash",
-      "goods_sn": "sz260813151269043130510",
-      "goods_id": "572077417",
+      "color": "Leopard Print",
+      "goods_sn": "sz260813151269043123006",
       "detail": {
-        "price": {
-          "sale":   { "amount": "10.8" },
-          "retail": { "amount": "17.24" }
-        },
-        "in_stock": true
+        "price": { "sale": { "amount": "16.66" }, "retail": { "amount": "29.75" } },
+        "stock_total": 5,
+        "skus": [
+          { "sku_code": "I7mwhab4y09r04", "size": "S",   "stock": 0, "in_stock": false },
+          { "sku_code": "I3mwhab4y7r2kx", "size": "M",   "stock": 0, "in_stock": false },
+          { "sku_code": "I6mwhab4ye0xu7", "size": "L",   "stock": 0, "in_stock": false },
+          { "sku_code": "I4mwhab4yoyl8e", "size": "XL",  "stock": 0, "in_stock": false },
+          { "sku_code": "I7mwhab4ywlicx", "size": "XXL", "stock": 5, "in_stock": true }
+        ]
       }
     },
-    "... 20 more variants"
+    "... 20 more colors"
   ]
 }</code></pre>
-        </details>
+          </details>
+        </div>
+
+        <!-- 1688 -->
+        <div class="result panel" id="panel-1688">
+          <div class="result-head">
+            <span class="pill">Input: 1 offer URL</span>
+            <span class="pill">8 SKUs with stock</span>
+            <span class="pill">Prices in CNY</span>
+          </div>
+
+          <div class="split">
+            <div>
+              <h3 class="result-title">American Retro Jeans Men's 2025 New Loose Trendy High Street Washed Casual Versatile Small Straight Pants</h3>
+              <div class="price-row">
+                <span class="now">¥38.80</span>
+                <span class="muted">per piece, every size</span>
+              </div>
+              <div class="meta-row">
+                <span><strong>Offer ID</strong> 989839737533</span>
+                <span><strong>Color</strong> Blue</span>
+                <span><strong>Supplier</strong> 揭阳市荣升服装厂</span>
+              </div>
+            </div>
+            <div class="stats">
+              <div class="stat good"><b>7,031</b><span>units in stock in total</span></div>
+              <div class="stat"><b>8</b><span>sizes, each with its own SKU ID</span></div>
+            </div>
+          </div>
+
+          <div class="bars" role="table" aria-label="Stock per size">
+            <div class="bar" role="row"><span role="rowheader">28</span><span role="cell" class="track"><i style="width:100%"></i></span><b role="cell">967</b></div>
+            <div class="bar" role="row"><span role="rowheader">29</span><span role="cell" class="track"><i style="width:94.8%"></i></span><b role="cell">917</b></div>
+            <div class="bar" role="row"><span role="rowheader">30</span><span role="cell" class="track"><i style="width:90.3%"></i></span><b role="cell">873</b></div>
+            <div class="bar" role="row"><span role="rowheader">31</span><span role="cell" class="track"><i style="width:87.8%"></i></span><b role="cell">849</b></div>
+            <div class="bar" role="row"><span role="rowheader">32</span><span role="cell" class="track"><i style="width:86.5%"></i></span><b role="cell">836</b></div>
+            <div class="bar" role="row"><span role="rowheader">33</span><span role="cell" class="track"><i style="width:87.6%"></i></span><b role="cell">847</b></div>
+            <div class="bar" role="row"><span role="rowheader">34</span><span role="cell" class="track"><i style="width:88.9%"></i></span><b role="cell">860</b></div>
+            <div class="bar" role="row"><span role="rowheader">36</span><span role="cell" class="track"><i style="width:91.2%"></i></span><b role="cell">882</b></div>
+          </div>
+
+          <div class="tiers">
+            <p class="tiers-title">Quantity price tiers from a second offer in the same run (1050925465897, 3 colors × 5 sizes)</p>
+            <div class="tier"><span>1 to 99 pieces</span><b>¥90.00</b></div>
+            <div class="tier"><span>100 to 499 pieces</span><b>¥56.00</b></div>
+            <div class="tier"><span>500+ pieces</span><b>¥51.00</b></div>
+          </div>
+
+          <details class="raw">
+            <summary>See the raw JSON</summary>
+<pre><code>{
+  "offer_id": "989839737533",
+  "title": "American Retro Jeans Men's 2025 New Loose Trendy High Street ...",
+  "price": {
+    "currency": "CNY",
+    "price_range": { "min": "38.80", "max": "38.80" }
+  },
+  "sku_count": 8,
+  "stock_total": 7031,
+  "skus": [
+    {
+      "color": "蓝色",
+      "color_en": "blue",
+      "size": "28",
+      "price": "38.80",
+      "stock": 967,
+      "sku_id": 6122454747948
+    },
+    "... 7 more sizes"
+  ]
+}</code></pre>
+          </details>
+        </div>
       </div>
-      <p class="section-lead small">Real run, December 2026. JSON trimmed for space. The 1688 Scraper returns the same kind of detail for wholesale offers: prices in your currency next to CNY, MOQ, sales, supplier and SKU IDs.</p>
+
+      <p class="section-lead small">Real runs, December 2026. JSON trimmed for space. Stock changes by the minute, so a scheduled run gives you a stock history per SKU.</p>
     </section>
 
     <section aria-labelledby="api">
@@ -390,7 +536,7 @@
       </details>
       <details>
         <summary>Do I need a Chinese account or a VPN to get 1688.com data?</summary>
-        <p>No. The 1688 Scraper needs no Chinese account, VPN, browser, proxies or captcha solving. Results come back translated into English with prices converted to your currency.</p>
+        <p>No. The 1688 Scraper needs no Chinese account, VPN, browser, proxies or captcha solving. Results come back translated into English. Search results can be priced in your currency; offer pages and SKU prices are in CNY.</p>
       </details>
       <details>
         <summary>How much does it cost?</summary>
