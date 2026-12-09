@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHEIN Price Tracker: Track SHEIN Prices and Discounts Daily | SHEIN Scraper</title>
+<meta name="description" content="Track SHEIN sale prices, original prices and discounts every day across 12 SHEIN stores. What gets recorded, a real example, setup steps and what it costs.">
+<meta name="author" content="Ahmad Basher">
+<link rel="canonical" href="https://ahmadbackend.github.io/shein-price-tracker/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Track SHEIN prices and discounts every day">
+<meta property="og:description" content="Track SHEIN sale prices, original prices and discounts every day across 12 SHEIN stores. What gets recorded, a real example, setup steps and what it costs.">
+<meta property="og:url" content="https://ahmadbackend.github.io/shein-price-tracker/">
+<meta property="og:image" content="https://ahmadbackend.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ahmadbackend.github.io/og-image.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Track SHEIN prices and discounts every day",
+      "description": "Track SHEIN sale prices, original prices and discounts every day across 12 SHEIN stores. What gets recorded, a real example, setup steps and what it costs.",
+      "url": "https://ahmadbackend.github.io/shein-price-tracker/",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "image": "https://ahmadbackend.github.io/og-image.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ahmadbackend.github.io/#me",
+        "name": "Ahmad Basher",
+        "url": "https://ahmadbackend.github.io/"
+      },
+      "about": "SHEIN price tracking"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ahmadbackend.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Track SHEIN prices and discounts every day",
+          "item": "https://ahmadbackend.github.io/shein-price-tracker/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does it keep a price history?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each scheduled run is saved as its own dataset. Join the runs on goods_id to get the price history of each product."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which SHEIN stores are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "12 stores, including the US, UK, EU, Mexico, Brazil, the Middle East and Japan. Set the store with the region field."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get an alert when a price drops?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with a webhook or an integration such as Zapier or Make that compares today's price with the last run. I can also set this up as a ready feed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there an API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every run can be started and read through the Apify API. The SHEIN API is also on RapidAPI."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmad Basher</a>
+    <nav>
+      <a href="/#shein">SHEIN Scraper</a>
+      <a href="/#1688">1688 Scraper</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#custom">Custom scraping</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap article">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/#guides">Guides</a> › Track SHEIN prices and discounts every day</p>
+    <h1>Track SHEIN prices and discounts every day</h1>
+    <p class="lead">Put the SHEIN Scraper on a daily schedule and you get a price record for the products and categories you care about: sale price, original price and discount, in any of 12 SHEIN stores.</p>
+
+    <h2>Why track each color separately</h2>
+    <p>On SHEIN, colors of the same product often have different prices. In one December 2026 run of a single pair of jeans, the 21 colors ranged from <strong>$9.81 to $21.84</strong>, more than double from cheapest to most expensive. A tracker that records one price per product misses that. The SHEIN Scraper records the price of every color.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Color</th><th scope="col">Sale price</th><th scope="col">Original price</th><th scope="col">Discount</th></tr></thead>
+        <tbody>
+          <tr><td>0001 White</td><td>$9.81</td><td class="strike">$16.19</td><td>39%</td></tr>
+          <tr><td>Medium Wash</td><td>$10.80</td><td class="strike">$17.24</td><td>37%</td></tr>
+          <tr><td>Light Wash</td><td>$12.68</td><td class="strike">$20.24</td><td>37%</td></tr>
+          <tr><td>Black</td><td>$14.31</td><td class="strike">$21.22</td><td>33%</td></tr>
+          <tr><td>Grey</td><td>$20.26</td><td class="strike">$32.70</td><td>38%</td></tr>
+          <tr><td>Green</td><td>$21.84</td><td class="strike">$34.11</td><td>36%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Discount worked out from the sale and original price in the run.</p>
+
+    <h2>What gets recorded on every run</h2>
+    <div class="table-wrap">
+      <table class="fields">
+        <thead><tr><th scope="col">Field</th><th scope="col">What it holds</th></tr></thead>
+        <tbody>
+          <tr><td>name</td><td>Product name</td></tr>
+          <tr><td>goods_id</td><td>SHEIN product ID, the key to join one day's run with the next</td></tr>
+          <tr><td>sale_price</td><td>Current price in the store's currency</td></tr>
+          <tr><td>retail_price</td><td>Original price before discount</td></tr>
+          <tr><td>discount_percent</td><td>Discount shown by SHEIN, when there is one</td></tr>
+          <tr><td>sale_price_usd</td><td>Sale price in USD, to compare stores</td></tr>
+          <tr><td>product_url</td><td>Link to the product page</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In full detail mode you also get the price and <a href="/shein-stock-per-size/">units in stock for every size of every color</a>.</p>
+
+    <h2>How to set it up</h2>
+    <ol>
+      <li><strong>Choose what to track.</strong> Category URLs cover many products per run. Product URLs give you every color and size of a few products.</li>
+      <li><strong>Run it once</strong> on the <a href="https://apify.com/crawling-hulk/shein-scraper">SHEIN Scraper</a> and check the output.</li>
+      <li><strong>Add a schedule</strong> on Apify, for example every day at the same hour.</li>
+      <li><strong>Send the data where you work:</strong> Google Sheets, a webhook, Zapier, Make or n8n, or read each run through the API.</li>
+    </ol>
+<pre><code>{
+  "inputs": ["https://us.shein.com/Women-Jeans-c-1934.html"],
+  "region": "us",
+  "maxPages": 5,
+  "maxItems": 200
+}</code></pre>
+
+    <h2>What it costs</h2>
+    <p>The SHEIN Scraper starts at $5.00 per 1,000 products in lite mode. Tracking 200 products once a day is about 6,000 products a month, so about $30 a month at that rate, plus your Apify plan. Apify's free plan includes monthly usage credit, which covers a small test.</p>
+
+    <h2>Compare prices across SHEIN stores</h2>
+    <p>Run the same category with a different <code>region</code> and compare <code>sale_price_usd</code>. SHEIN sets prices per store, so the same product can cost a different amount in the US, the UK or the Middle East.</p>
+
+    <h2 id="faq">FAQ</h2>
+<details><summary>Does it keep a price history?</summary><p>Each scheduled run is saved as its own dataset. Join the runs on <code>goods_id</code> to get the price history of each product.</p></details>
+<details><summary>Which SHEIN stores are supported?</summary><p>12 stores, including the US, UK, EU, Mexico, Brazil, the Middle East and Japan. Set the store with the <code>region</code> field.</p></details>
+<details><summary>Can I get an alert when a price drops?</summary><p>Yes, with a webhook or an integration such as Zapier or Make that compares today's price with the last run. I can also set this up as a ready feed.</p></details>
+<details><summary>Is there an API?</summary><p>Yes. Every run can be started and read through the Apify API. The SHEIN API is also on <a href="https://rapidapi.com/AhmedMousa-EVSfpjVSO/api/shein-scraper1">RapidAPI</a>.</p></details>
+
+    <div class="cta">
+      <h2>Need this as a ready data feed?</h2>
+      <p>I build and run the SHEIN and 1688 scrapers. If you want a scheduled feed, a higher volume plan, or a scraper for another site, send me a message.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">Contact me on LinkedIn</a>
+        <a class="btn ghost" href="/">See both scrapers</a>
+      </div>
+    </div>
+
+    <h2>More guides</h2>
+    <div class="guides">
+<a class="guide" href="/shein-stock-per-size/"><strong>SHEIN stock per size</strong><span>Units in stock for every size of every color, from one product URL.</span></a>
+<a class="guide" href="/1688-price-tiers/"><strong>1688 price tiers</strong><span>Wholesale quantity discounts as structured data.</span></a>
+<a class="guide" href="/1688-api-english/"><strong>1688 API in English</strong><span>Call 1688 from your code and get JSON in English.</span></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="https://apify.com/crawling-hulk/shein-scraper">SHEIN Scraper</a>
+      <a href="https://apify.com/crawling-hulk/1688-scraper">1688 Scraper</a>
+      <a href="https://rapidapi.com/AhmedMousa-EVSfpjVSO/api/shein-scraper1">SHEIN API on RapidAPI</a>
+      <a href="https://github.com/ahmadbackend">GitHub</a>
+      <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">LinkedIn</a>
+    </p>
+    <p>Independent tools, not affiliated with or endorsed by SHEIN or Alibaba Group. © 2026 Ahmad Basher.</p>
+  </div>
+</footer>
+</body>
+</html>
