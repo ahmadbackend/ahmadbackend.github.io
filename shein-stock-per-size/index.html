@@ -26,8 +26,8 @@
       "headline": "SHEIN stock data for every size and color",
       "description": "Get SHEIN units in stock for every size of every color from one product URL. A real example, the JSON fields, what 20+ means, and how to track stock daily.",
       "url": "https://ahmadbackend.github.io/shein-stock-per-size/",
-      "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
       "image": "https://ahmadbackend.github.io/og-image.png",
       "author": {
         "@type": "Person",
@@ -67,10 +67,10 @@
         },
         {
           "@type": "Question",
-          "name": "Does it work for SHEIN stores outside the US?",
+          "name": "Which SHEIN stores does it work with?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Set the region field to any of the 12 supported SHEIN stores. Stock is reported per store."
+            "text": "Set the region field to any of the 11 supported SHEIN stores, such as France (the default), Italy, the UK or Germany. Stock is reported per store. The US store is not available at the moment."
           }
         },
         {
@@ -116,7 +116,7 @@
     <p class="lead">SHEIN shows shoppers whether a size is available, not how many units are left. The SHEIN Scraper returns the stock count for each SKU: every size of every color, from one product URL.</p>
 
     <h2>A real example</h2>
-    <p>One product URL from the SHEIN US store, run in full detail mode in December 2026. The result had 21 colors in 5 sizes: 105 SKUs, each with its own stock count. Seven of the colors are below.</p>
+    <p>One product URL from the SHEIN US store, run in full detail mode in early December 2026, before the US store was paused. The result had 21 colors in 5 sizes: 105 SKUs, each with its own stock count. Seven of the colors are below.</p>
     <div class="result">
 <div class="table-wrap">
   <table class="variants heat">
@@ -187,15 +187,15 @@
       <li>Download the result as JSON, CSV or Excel, or read it through the API.</li>
     </ol>
 <pre><code>{
-  "inputs": ["https://us.shein.com/product-p-557615029.html"],
+  "inputs": ["https://fr.shein.com/product-p-141323652.html"],
   "detail": "full",
-  "region": "us"
+  "region": "fr"
 }</code></pre>
     <p class="callout">For stock history, add a daily schedule on Apify. Each run is saved as its own dataset, so you can compare the stock of every SKU from one day to the next.</p>
 
     <h2 id="faq">FAQ</h2>
 <details><summary>Is the stock number exact?</summary><p>Yes, below 20. SHEIN reports stock up to 20 units per size in each store, so 20 means 20 or more units.</p></details>
-<details><summary>Does it work for SHEIN stores outside the US?</summary><p>Yes. Set the <code>region</code> field to any of the 12 supported SHEIN stores. Stock is reported per store.</p></details>
+<details><summary>Which SHEIN stores does it work with?</summary><p>Set the <code>region</code> field to any of the 11 supported SHEIN stores, such as France (the default), Italy, the UK or Germany. Stock is reported per store. The US store is not available at the moment.</p></details>
 <details><summary>Do I need a product URL, or can I use a category?</summary><p>Size-level stock comes from full detail mode on product URLs. Category and keyword inputs are better for wide price coverage across many products.</p></details>
 <details><summary>How much does it cost?</summary><p>The SHEIN Scraper is pay-per-result on Apify. See the current pricing on the <a href="https://apify.com/crawling-hulk/shein-scraper">Apify page</a>. For higher volumes or a scheduled feed, <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">contact me on LinkedIn</a>.</p></details>
 
