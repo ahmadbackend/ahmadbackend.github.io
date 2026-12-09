@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1688 Price Tiers: Wholesale Quantity Discounts as Data | 1688 Scraper</title>
+<meta name="description" content="Most 1688 offers get cheaper as you order more. Get each 1688 quantity price tier as JSON, with a real example, the fields, and how to run it.">
+<meta name="author" content="Ahmad Basher">
+<link rel="canonical" href="https://ahmadbackend.github.io/1688-price-tiers/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1688 wholesale price tiers, as data">
+<meta property="og:description" content="Most 1688 offers get cheaper as you order more. Get each 1688 quantity price tier as JSON, with a real example, the fields, and how to run it.">
+<meta property="og:url" content="https://ahmadbackend.github.io/1688-price-tiers/">
+<meta property="og:image" content="https://ahmadbackend.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ahmadbackend.github.io/og-image.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "1688 wholesale price tiers, as data",
+      "description": "Most 1688 offers get cheaper as you order more. Get each 1688 quantity price tier as JSON, with a real example, the fields, and how to run it.",
+      "url": "https://ahmadbackend.github.io/1688-price-tiers/",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "image": "https://ahmadbackend.github.io/og-image.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ahmadbackend.github.io/#me",
+        "name": "Ahmad Basher",
+        "url": "https://ahmadbackend.github.io/"
+      },
+      "about": "1688.com wholesale pricing"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ahmadbackend.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "1688 wholesale price tiers, as data",
+          "item": "https://ahmadbackend.github.io/1688-price-tiers/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need a Chinese account or VPN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The 1688 Scraper needs no Chinese account, VPN, browser, proxies or captcha solving."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which currency are the tiers in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Offer pages and SKU prices are in CNY. Search results can be priced in USD, EUR, GBP, EGP or CNY."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does every 1688 offer have tiers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Some offers have quantity tiers, and others set one price per SKU. The display_type field tells you which."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 1688 Scraper starts at $5.00 per 1,000 listing results on Apify. For a custom plan, contact me on LinkedIn."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmad Basher</a>
+    <nav>
+      <a href="/#shein">SHEIN Scraper</a>
+      <a href="/#1688">1688 Scraper</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#custom">Custom scraping</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap article">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/#guides">Guides</a> › 1688 wholesale price tiers, as data</p>
+    <h1>1688 wholesale price tiers, as data</h1>
+    <p class="lead">Most 1688 offers get cheaper as you order more. The 1688 Scraper returns each quantity tier as structured data, next to the price and units in stock of every SKU.</p>
+
+    <h2>A real example</h2>
+    <p>One 1688 offer for jeans, 3 colors in 5 sizes, run in December 2026:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Order quantity</th><th scope="col">Price per piece</th><th scope="col">Compared with 1 piece</th></tr></thead>
+        <tbody>
+          <tr><td>1 to 99 pieces</td><td>¥90.00</td><td>-</td></tr>
+          <tr><td>100 to 499 pieces</td><td>¥56.00</td><td>37.8% less</td></tr>
+          <tr><td>500+ pieces</td><td>¥51.00</td><td>43.3% less</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The same run returned an offer with one price for every size instead (¥38.80), and the units in stock per size: 967, 917, 873, 849, 836, 847, 860 and 882, for a total of 7,031.</p>
+
+    <h2>The JSON</h2>
+<pre><code>"price": {
+  "currency": "CNY",
+  "display_type": "rangePrice",
+  "price_range": { "min": "51.00", "max": "90.00" },
+  "tiers": [
+    { "min_qty": 1,   "price": "90.00", "currency": "CNY" },
+    { "min_qty": 100, "price": "56.00", "currency": "CNY" },
+    { "min_qty": 500, "price": "51.00", "currency": "CNY" }
+  ]
+}</code></pre>
+    <div class="table-wrap">
+      <table class="fields">
+        <thead><tr><th scope="col">Field</th><th scope="col">What it holds</th></tr></thead>
+        <tbody>
+          <tr><td>price.tiers[].min_qty</td><td>Smallest order quantity for that price</td></tr>
+          <tr><td>price.tiers[].price</td><td>Price per piece at that quantity</td></tr>
+          <tr><td>price.display_type</td><td><code>rangePrice</code> for tiered offers, <code>skuPrice</code> when each SKU has its own price</td></tr>
+          <tr><td>price.price_range</td><td>Lowest and highest price on the offer</td></tr>
+          <tr><td>skus[].price, skus[].stock</td><td>Price and units in stock of each color and size</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout">Offer pages and SKU prices on 1688 are in Chinese yuan (CNY). Convert with your own rate at the time you buy.</p>
+
+    <h2>Why the tiers matter</h2>
+    <ul>
+      <li><strong>Real unit cost.</strong> On a tiered offer, the headline price is often the lowest tier. In the example above it was ¥51.00, which applies only from 500 pieces. Your cost depends on how many pieces you buy.</li>
+      <li><strong>Fair supplier comparison.</strong> Compare two suppliers at the quantity you plan to order, not at their headline price.</li>
+      <li><strong>Margin planning.</strong> Pair the tiers with retail prices from the <a href="/shein-price-tracker/">SHEIN price tracker</a> to see the margin at each order size.</li>
+    </ul>
+
+    <h2>How to get it</h2>
+    <ol>
+      <li>Open the <a href="https://apify.com/crawling-hulk/1688-scraper">1688 Scraper on Apify</a>.</li>
+      <li>Paste one or more offer URLs or offer IDs.</li>
+      <li>Set <code>detail</code> to <code>full</code> and <code>prices</code> to <code>real</code>, then press Start.</li>
+    </ol>
+<pre><code>{
+  "inputs": ["https://detail.1688.com/offer/1050925465897.html"],
+  "detail": "full",
+  "prices": "real"
+}</code></pre>
+
+    <h2 id="faq">FAQ</h2>
+<details><summary>Do I need a Chinese account or VPN?</summary><p>No. The 1688 Scraper needs no Chinese account, VPN, browser, proxies or captcha solving.</p></details>
+<details><summary>Which currency are the tiers in?</summary><p>Offer pages and SKU prices are in CNY. Search results can be priced in USD, EUR, GBP, EGP or CNY.</p></details>
+<details><summary>Does every 1688 offer have tiers?</summary><p>No. Some offers have quantity tiers, and others set one price per SKU. The <code>display_type</code> field tells you which.</p></details>
+<details><summary>How much does it cost?</summary><p>The 1688 Scraper starts at $5.00 per 1,000 listing results on Apify. For a custom plan, <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">contact me on LinkedIn</a>.</p></details>
+
+    <div class="cta">
+      <h2>Need this as a ready data feed?</h2>
+      <p>I build and run the SHEIN and 1688 scrapers. If you want a scheduled feed, a higher volume plan, or a scraper for another site, send me a message.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">Contact me on LinkedIn</a>
+        <a class="btn ghost" href="/">See both scrapers</a>
+      </div>
+    </div>
+
+    <h2>More guides</h2>
+    <div class="guides">
+<a class="guide" href="/shein-stock-per-size/"><strong>SHEIN stock per size</strong><span>Units in stock for every size of every color, from one product URL.</span></a>
+<a class="guide" href="/shein-price-tracker/"><strong>SHEIN price tracker</strong><span>Track sale price, original price and discount every day.</span></a>
+<a class="guide" href="/1688-api-english/"><strong>1688 API in English</strong><span>Call 1688 from your code and get JSON in English.</span></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="https://apify.com/crawling-hulk/shein-scraper">SHEIN Scraper</a>
+      <a href="https://apify.com/crawling-hulk/1688-scraper">1688 Scraper</a>
+      <a href="https://rapidapi.com/AhmedMousa-EVSfpjVSO/api/shein-scraper1">SHEIN API on RapidAPI</a>
+      <a href="https://github.com/ahmadbackend">GitHub</a>
+      <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">LinkedIn</a>
+    </p>
+    <p>Independent tools, not affiliated with or endorsed by SHEIN or Alibaba Group. © 2026 Ahmad Basher.</p>
+  </div>
+</footer>
+</body>
+</html>
