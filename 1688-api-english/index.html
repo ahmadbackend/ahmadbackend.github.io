@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1688 API in English: Products, SKUs, Stock and Suppliers | 1688 Scraper</title>
+<meta name="description" content="Call 1688.com from your code and get JSON in English: titles, prices, quantity tiers, units in stock per SKU, MOQ, sales and supplier. Code examples included.">
+<meta name="author" content="Ahmad Basher">
+<link rel="canonical" href="https://ahmadbackend.github.io/1688-api-english/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A 1688 API in English">
+<meta property="og:description" content="Call 1688.com from your code and get JSON in English: titles, prices, quantity tiers, units in stock per SKU, MOQ, sales and supplier. Code examples included.">
+<meta property="og:url" content="https://ahmadbackend.github.io/1688-api-english/">
+<meta property="og:image" content="https://ahmadbackend.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ahmadbackend.github.io/og-image.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "A 1688 API in English",
+      "description": "Call 1688.com from your code and get JSON in English: titles, prices, quantity tiers, units in stock per SKU, MOQ, sales and supplier. Code examples included.",
+      "url": "https://ahmadbackend.github.io/1688-api-english/",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "image": "https://ahmadbackend.github.io/og-image.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ahmadbackend.github.io/#me",
+        "name": "Ahmad Basher",
+        "url": "https://ahmadbackend.github.io/"
+      },
+      "about": "1688.com product data API"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ahmadbackend.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "A 1688 API in English",
+          "item": "https://ahmadbackend.github.io/1688-api-english/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there an official 1688 API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1688 has no simple public product API for buyers outside China. The 1688 Scraper fills that gap and returns the data in English."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I call it from any language?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is a plain HTTPS endpoint, so any language that can send a POST request works. Apify also has official clients for JavaScript and Python."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 1688 Scraper starts at $5.00 per 1,000 listing results on Apify. Apify's free plan includes monthly usage credit for testing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you build a custom 1688 feed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. For a scheduled feed, a higher volume plan or extra fields, contact me on LinkedIn."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmad Basher</a>
+    <nav>
+      <a href="/#shein">SHEIN Scraper</a>
+      <a href="/#1688">1688 Scraper</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#custom">Custom scraping</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap article">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/#guides">Guides</a> › A 1688 API in English</p>
+    <h1>A 1688 API in English</h1>
+    <p class="lead">Call the 1688 Scraper from your code and get 1688.com offers back as JSON in English: titles, prices, quantity tiers, units in stock per SKU, MOQ, sales and supplier.</p>
+
+    <h2>Why use it</h2>
+    <p>1688.com is Alibaba's wholesale marketplace for buyers in China. The site is in Chinese and has no simple public product API for buyers outside China. The 1688 Scraper runs on Apify, so you call one HTTP endpoint and get English JSON back. You need no Chinese account, VPN, browser, proxies or captcha solving.</p>
+
+    <h2>Quick start with curl</h2>
+    <p>Create a free Apify account, copy your API token, and run:</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/crawling-hulk~1688-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"inputs": ["https://detail.1688.com/offer/989839737533.html"], "detail": "full", "prices": "real"}'</code></pre>
+
+    <h2>Python</h2>
+<pre><code>import requests
+
+url = "https://api.apify.com/v2/acts/crawling-hulk~1688-scraper/run-sync-get-dataset-items"
+payload = {
+    "inputs": ["https://detail.1688.com/offer/989839737533.html"],
+    "detail": "full",
+    "prices": "real",
+}
+items = requests.post(url, params={"token": "YOUR_APIFY_TOKEN"}, json=payload, timeout=300).json()
+
+for offer in items:
+    print(offer["offer_id"], offer["title"], offer["stock_total"])
+    for sku in offer["skus"]:
+        print(sku["size"], sku["price"], sku["stock"])</code></pre>
+
+    <h2>What comes back</h2>
+    <p>A trimmed result from a real run in December 2026:</p>
+<pre><code>{
+  "offer_id": "989839737533",
+  "title": "American Retro Jeans Men's 2025 New Loose Trendy High Street ...",
+  "price": { "currency": "CNY", "price_range": { "min": "38.80", "max": "38.80" } },
+  "sku_count": 8,
+  "stock_total": 7031,
+  "skus": [
+    { "color": "蓝色", "color_en": "blue", "size": "28", "price": "38.80", "stock": 967, "sku_id": 6122454747948 },
+    "... 7 more sizes"
+  ]
+}</code></pre>
+    <div class="table-wrap">
+      <table class="fields">
+        <thead><tr><th scope="col">Field</th><th scope="col">What it holds</th></tr></thead>
+        <tbody>
+          <tr><td>offer_id, product_url</td><td>Offer ID and a clean link to the offer page</td></tr>
+          <tr><td>title</td><td>Product title in English</td></tr>
+          <tr><td>price</td><td>Price range, currency, and <a href="/1688-price-tiers/">quantity price tiers</a></td></tr>
+          <tr><td>sku_axes</td><td>Color and size options, with English names where available</td></tr>
+          <tr><td>skus[]</td><td>Color, size, price, units in stock and SKU ID of each SKU</td></tr>
+          <tr><td>stock_total, in_stock</td><td>Units in stock across all SKUs</td></tr>
+          <tr><td>seller_login_id</td><td>Supplier name as shown on 1688, often in Chinese</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Inputs</h2>
+    <ul>
+      <li><strong>Offer URL or offer ID</strong> for full detail on specific products.</li>
+      <li><strong>Keyword or category</strong> for search results with price, MOQ, sales and supplier.</li>
+      <li><strong>currency</strong>: USD, EUR, GBP, EGP or CNY for search results. Offer pages and SKU prices are in CNY.</li>
+    </ul>
+
+    <h2 id="faq">FAQ</h2>
+<details><summary>Is there an official 1688 API?</summary><p>1688 has no simple public product API for buyers outside China. The 1688 Scraper fills that gap and returns the data in English.</p></details>
+<details><summary>Can I call it from any language?</summary><p>Yes. It is a plain HTTPS endpoint, so any language that can send a POST request works. Apify also has official clients for JavaScript and Python.</p></details>
+<details><summary>How much does it cost?</summary><p>The 1688 Scraper starts at $5.00 per 1,000 listing results on Apify. Apify's free plan includes monthly usage credit for testing.</p></details>
+<details><summary>Can you build a custom 1688 feed?</summary><p>Yes. For a scheduled feed, a higher volume plan or extra fields, <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">contact me on LinkedIn</a>.</p></details>
+
+    <div class="cta">
+      <h2>Need this as a ready data feed?</h2>
+      <p>I build and run the SHEIN and 1688 scrapers. If you want a scheduled feed, a higher volume plan, or a scraper for another site, send me a message.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">Contact me on LinkedIn</a>
+        <a class="btn ghost" href="/">See both scrapers</a>
+      </div>
+    </div>
+
+    <h2>More guides</h2>
+    <div class="guides">
+<a class="guide" href="/shein-stock-per-size/"><strong>SHEIN stock per size</strong><span>Units in stock for every size of every color, from one product URL.</span></a>
+<a class="guide" href="/shein-price-tracker/"><strong>SHEIN price tracker</strong><span>Track sale price, original price and discount every day.</span></a>
+<a class="guide" href="/1688-price-tiers/"><strong>1688 price tiers</strong><span>Wholesale quantity discounts as structured data.</span></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="https://apify.com/crawling-hulk/shein-scraper">SHEIN Scraper</a>
+      <a href="https://apify.com/crawling-hulk/1688-scraper">1688 Scraper</a>
+      <a href="https://rapidapi.com/AhmedMousa-EVSfpjVSO/api/shein-scraper1">SHEIN API on RapidAPI</a>
+      <a href="https://github.com/ahmadbackend">GitHub</a>
+      <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">LinkedIn</a>
+    </p>
+    <p>Independent tools, not affiliated with or endorsed by SHEIN or Alibaba Group. © 2026 Ahmad Basher.</p>
+  </div>
+</footer>
+</body>
+</html>
