@@ -1,1 +1,322 @@
-<h1>Ahmad Basher – Python Backend & Automation</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHEIN Scraper &amp; 1688 Scraper – Product, Price &amp; Stock Data APIs | Ahmad Basher</title>
+<meta name="description" content="SHEIN Scraper and 1688 Scraper on Apify: get SHEIN prices, discounts, variants and stock across 12 stores, and 1688.com wholesale prices, MOQ and suppliers in English. Export to Excel, CSV or JSON, or call the API.">
+<meta name="keywords" content="SHEIN scraper, SHEIN API, SHEIN product data, SHEIN price tracker, 1688 scraper, 1688 API, 1688.com data in English, Alibaba 1688 wholesale prices, Apify actor, web scraping, price monitoring, dropshipping sourcing">
+<meta name="author" content="Ahmad Basher">
+<link rel="canonical" href="https://ahmadbackend.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SHEIN Scraper & 1688 Scraper – Product, Price & Stock Data APIs">
+<meta property="og:description" content="Ready-to-run Apify actors for SHEIN and 1688.com product data. Prices, variants, stock, MOQ and suppliers as clean JSON, CSV or Excel.">
+<meta property="og:url" content="https://ahmadbackend.github.io/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ahmadbackend.github.io/#me",
+      "name": "Ahmad Basher",
+      "jobTitle": "Python Data Engineer",
+      "url": "https://ahmadbackend.github.io/",
+      "sameAs": [
+        "https://github.com/ahmadbackend",
+        "https://apify.com/crawling-hulk"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "SHEIN Scraper – Products, Prices, Variants & Stock",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "url": "https://apify.com/crawling-hulk/shein-scraper",
+      "description": "Scrape SHEIN by keyword, category or product URL across 12 stores. Sale and original prices, discounts, USD price, variants, stock, ratings and product URLs.",
+      "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "USD", "description": "From $5.00 per 1,000 lite products" },
+      "author": { "@id": "https://ahmadbackend.github.io/#me" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "1688 Scraper – Products, Prices & SKUs",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "url": "https://apify.com/crawling-hulk/1688-scraper",
+      "description": "Scrape 1688.com in English. Search by keyword, category, offer ID or URL and get prices in USD, EUR, GBP, EGP and CNY, MOQ, sales, supplier and a clean product URL.",
+      "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "USD", "description": "From $5.00 per 1,000 listing results" },
+      "author": { "@id": "https://ahmadbackend.github.io/#me" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there an official SHEIN API?",
+          "acceptedAnswer": { "@type": "Answer", "text": "SHEIN does not offer a public product data API. The SHEIN Scraper on Apify fills that gap: give it a keyword, category URL or product URL and it returns structured product data as JSON, CSV or Excel." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a Chinese account or a VPN to get 1688.com data?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The 1688 Scraper needs no Chinese account, VPN, browser, proxies or captcha solving. Results come back translated into English with prices converted to your currency." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Both actors are pay-per-result on Apify, from $5.00 per 1,000 results. Apify's free plan includes monthly usage credit, which is enough to test them." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you build a scraper for another site?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Ahmad Basher builds custom scrapers and data feeds for sites with bot protection or logins, delivered as code, a scheduled pipeline, an API or a Google Sheet." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --text: #1d1d1b;
+    --muted: #5d5b55;
+    --line: #e4e1d8;
+    --card: #ffffff;
+    --accent: #0f6e5b;
+    --accent-ink: #ffffff;
+    --code: #f2efe8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header.top {
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+  header.top .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 16px; padding-bottom: 16px; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { font-weight: 700; text-decoration: none; color: var(--text); }
+  nav a { margin-left: 20px; text-decoration: none; color: var(--muted); font-size: 15px; }
+  nav a:hover { color: var(--text); }
+  .hero { padding: 72px 0 48px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; margin: 0 0 18px; letter-spacing: -0.01em; max-width: 820px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 28px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 20px; border-radius: 8px; font-weight: 600;
+    text-decoration: none; border: 1px solid var(--accent); font-size: 16px;
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { color: var(--accent); background: transparent; }
+  section { padding: 48px 0; }
+  h2 { font-size: 30px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .section-lead { color: var(--muted); margin: 0 0 28px; max-width: 700px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 28px;
+    display: flex; flex-direction: column;
+  }
+  .card h3 { font-size: 22px; margin: 0 0 6px; }
+  .price { color: var(--accent); font-weight: 600; font-size: 15px; margin: 0 0 14px; }
+  .card p { margin: 0 0 14px; }
+  .card ul { margin: 0 0 20px; padding-left: 20px; }
+  .card li { margin-bottom: 6px; }
+  .card .btns { margin-top: auto; }
+  .tip { font-size: 15px; color: var(--muted); background: var(--code); border-radius: 8px; padding: 10px 14px; margin: 0 0 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; background: var(--code); }
+  pre {
+    background: var(--code); border-radius: 8px; padding: 16px; overflow-x: auto;
+    font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .use { border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--card); }
+  .use strong { display: block; margin-bottom: 4px; }
+  .use span { color: var(--muted); font-size: 15px; }
+  details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  .hire { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 32px; }
+  .hire ul { padding-left: 20px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
+  footer a { margin-right: 18px; }
+  @media (max-width: 600px) {
+    nav a { margin-left: 0; margin-right: 16px; }
+    .hero { padding-top: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Ahmad Basher</a>
+    <nav>
+      <a href="#shein">SHEIN Scraper</a>
+      <a href="#1688">1688 Scraper</a>
+      <a href="#custom">Custom scraping</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Ready-to-run data APIs on Apify</p>
+      <h1>SHEIN and 1688 product data, as clean JSON, CSV or Excel</h1>
+      <p class="lead">Two scrapers I build and maintain: one for SHEIN prices, discounts, variants and stock across 12 stores, and one for 1688.com wholesale prices, MOQ and suppliers, translated into English. Pay only for the results you get.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://apify.com/crawling-hulk/shein-scraper">Try the SHEIN Scraper</a>
+        <a class="btn ghost" href="https://apify.com/crawling-hulk/1688-scraper">Try the 1688 Scraper</a>
+      </div>
+    </div>
+
+    <section aria-label="The two scrapers">
+      <div class="grid">
+
+        <article class="card" id="shein">
+          <h3>SHEIN Scraper</h3>
+          <p class="price">From $5.00 per 1,000 products (lite mode)</p>
+          <p>Get SHEIN product data by search keyword, category URL or product URL, across 12 SHEIN stores including the US, UK, EU, Mexico, Brazil, the Middle East and Japan.</p>
+          <ul>
+            <li>Sale price, original price, discount and price in USD</li>
+            <li>Color variants, sizes and stock</li>
+            <li>Ratings, images, category and product URL</li>
+            <li>Export to Excel, CSV or JSON, or call it from your code</li>
+          </ul>
+          <p class="tip">Tip: a category URL is the fastest input. A 3-product category run finishes in about 3 seconds.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://apify.com/crawling-hulk/shein-scraper">Open on Apify</a>
+            <a class="btn ghost" href="https://rapidapi.com/AhmedMousa-EVSfpjVSO/api/shein-scraper1">Use via RapidAPI</a>
+          </div>
+        </article>
+
+        <article class="card" id="1688">
+          <h3>1688 Scraper</h3>
+          <p class="price">From $5.00 per 1,000 listing results</p>
+          <p>Get product data from 1688.com, Alibaba's Chinese wholesale marketplace, in English. Search by keyword, browse a category, or look up one offer by ID or URL.</p>
+          <ul>
+            <li>Prices in USD, EUR, GBP, EGP or CNY, next to the original CNY price</li>
+            <li>Minimum order quantity (MOQ) and sales count</li>
+            <li>Supplier name and rating, offer and SKU IDs</li>
+            <li>Main image, gallery and a clean product URL</li>
+          </ul>
+          <p class="tip">No Chinese account, VPN, browser, proxies or captcha solving needed.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://apify.com/crawling-hulk/1688-scraper">Open on Apify</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section aria-labelledby="who">
+      <h2 id="who">Who uses this data</h2>
+      <p class="section-lead">The same people use both scrapers: sellers who buy on 1688 and compete with SHEIN.</p>
+      <div class="uses">
+        <div class="use"><strong>Dropshippers and online sellers</strong><span>Find the factory price on 1688 for a product you sell on Shopify, Amazon, TikTok Shop or Etsy, and work out your margin.</span></div>
+        <div class="use"><strong>Sourcing agents and importers</strong><span>Shortlist 1688 suppliers by price, MOQ, sales and rating before you contact them.</span></div>
+        <div class="use"><strong>Fashion brands and retailers</strong><span>Track SHEIN prices, discounts and new arrivals in your categories, in every region you sell in.</span></div>
+        <div class="use"><strong>Analysts and researchers</strong><span>Build trend and pricing datasets from scheduled runs, delivered as files or through the API.</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="compare">
+      <h2 id="compare">What you get from each scraper</h2>
+      <table>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">SHEIN Scraper</th><th scope="col">1688 Scraper</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Input</th><td>Keyword, category URL or product URL</td><td>Keyword, category, offer ID or URL</td></tr>
+          <tr><th scope="row">Prices</th><td>Sale, original, discount, USD</td><td>USD, EUR, GBP, EGP or CNY, plus original CNY</td></tr>
+          <tr><th scope="row">Product detail</th><td>Variants, sizes, stock, ratings, images</td><td>MOQ, sales, SKU IDs, images</td></tr>
+          <tr><th scope="row">Seller data</th><td>Not applicable</td><td>Supplier name and rating</td></tr>
+          <tr><th scope="row">Coverage</th><td>12 SHEIN stores</td><td>1688.com, translated to English</td></tr>
+          <tr><th scope="row">Price</th><td>From $5.00 per 1,000 lite products</td><td>From $5.00 per 1,000 listing results</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="api">
+      <h2 id="api">Call it from your code</h2>
+      <p class="section-lead">Both scrapers run through the Apify API, so you can start a run and fetch the results with one request. Replace the token with your own Apify API token.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/crawling-hulk~shein-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"inputs": ["https://us.shein.com/Women-Jeans-c-1934.html"], "region": "us", "maxItems": 20}'</code></pre>
+      <p class="section-lead">For the 1688 Scraper, use <code>crawling-hulk~1688-scraper</code> in the same URL and the input shown on its Apify page.</p>
+    </section>
+
+    <section id="custom" aria-labelledby="custom-h">
+      <div class="hire">
+        <h2 id="custom-h">Need data from another site?</h2>
+        <p class="section-lead">I'm Ahmad Basher, a Python data engineer. I build scrapers and data feeds for sites that block bots or sit behind logins, and keep them running when the sites change.</p>
+        <ul>
+          <li>A price-intelligence system for a French pharmaceutical client: about 5M products, refreshed twice a week with data quality checks</li>
+          <li>A per-store price crawl for Woolworths Australia</li>
+          <li>Login-protected automation for banks and insurers, including SSO logins and SMS one-time codes</li>
+          <li>White-label work for scraping agencies and data companies</li>
+        </ul>
+        <p>Delivered as code, a scheduled pipeline, an API or a Google Sheet. Stack: Python, FastAPI, Django, Celery, Redis, PostgreSQL, Docker, AWS.</p>
+        <div class="btns">
+          <a class="btn primary" href="https://apify.com/crawling-hulk">Contact me on Apify</a>
+          <a class="btn ghost" href="https://github.com/ahmadbackend">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <details>
+        <summary>Is there an official SHEIN API?</summary>
+        <p>SHEIN does not offer a public product data API. The SHEIN Scraper fills that gap: give it a keyword, category URL or product URL and it returns structured product data as JSON, CSV or Excel.</p>
+      </details>
+      <details>
+        <summary>Do I need a Chinese account or a VPN to get 1688.com data?</summary>
+        <p>No. The 1688 Scraper needs no Chinese account, VPN, browser, proxies or captcha solving. Results come back translated into English with prices converted to your currency.</p>
+      </details>
+      <details>
+        <summary>How much does it cost?</summary>
+        <p>Both scrapers are pay-per-result on Apify, from $5.00 per 1,000 results. Apify's free plan includes monthly usage credit, which is enough to test them.</p>
+      </details>
+      <details>
+        <summary>Which input is fastest for SHEIN?</summary>
+        <p>A category URL. Keyword searches can span several categories and take longer, so use category URLs for large or scheduled runs.</p>
+      </details>
+      <details>
+        <summary>Can you build a scraper for another site?</summary>
+        <p>Yes. I build custom scrapers and data feeds, including for sites with bot protection or logins. Reach me through my Apify profile.</p>
+      </details>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="https://apify.com/crawling-hulk/shein-scraper">SHEIN Scraper</a>
+      <a href="https://apify.com/crawling-hulk/1688-scraper">1688 Scraper</a>
+      <a href="https://rapidapi.com/AhmedMousa-EVSfpjVSO/api/shein-scraper1">SHEIN API on RapidAPI</a>
+      <a href="https://github.com/ahmadbackend">GitHub</a>
+    </p>
+    <p>Independent tools, not affiliated with or endorsed by SHEIN or Alibaba Group. © 2026 Ahmad Basher.</p>
+  </div>
+</footer>
+
+</body>
+</html>
