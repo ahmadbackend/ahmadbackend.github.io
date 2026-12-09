@@ -189,6 +189,8 @@
   .slow { background: #fff1d6; color: #8a4b00; }
   .smid { background: #e9f6ee; color: #0b6b3a; }
   .s20 { background: #cdebd9; color: #075a30; }
+  table.variants tr.current td.s20 { background: #cdebd9; }
+  table.heat th.grp { font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); }
   .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 12px; }
   .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
   .bars { display: grid; gap: 8px; margin: 4px 0 22px; }
@@ -219,7 +221,7 @@
     table.heat { font-size: 13px; }
     table.heat th, table.heat td { padding: 8px 3px; }
     table.heat { font-size: 12px; }
-    table.heat th:nth-child(3), table.heat td:nth-child(3) { display: none; }
+    table.heat .wascol { display: none; }
     table.heat td:first-child { white-space: normal; min-width: 84px; padding-left: 8px; }
     table.heat td:nth-child(2) { font-size: 12px; }
     table.heat td.s { min-width: 34px; }
@@ -356,38 +358,39 @@
             </div>
             <div class="stats">
               <div class="stat"><b>105</b><span>SKUs with a stock count</span></div>
-              <div class="stat bad"><b>14</b><span>sold out</span></div>
-              <div class="stat warn"><b>11</b><span>low, 1 to 5 left</span></div>
-              <div class="stat good"><b>74</b><span>at 20+</span></div>
+              <div class="stat bad"><b>14</b><span>sizes sold out (0 units)</span></div>
+              <div class="stat warn"><b>11</b><span>sizes with 1 to 5 units left</span></div>
+              <div class="stat good"><b>74</b><span>sizes with 20+ units</span></div>
             </div>
           </div>
 
           <div class="table-wrap">
             <table class="variants heat">
               <thead>
-                <tr><th scope="col">Color</th><th scope="col">Price</th><th scope="col">Was</th><th scope="col" class="c">S</th><th scope="col" class="c">M</th><th scope="col" class="c">L</th><th scope="col" class="c">XL</th><th scope="col" class="c">XXL</th></tr>
+                <tr><th scope="col" rowspan="2">Color</th><th scope="col" rowspan="2">Price</th><th scope="col" rowspan="2" class="wascol">Was</th><th scope="colgroup" colspan="5" class="c grp">Units in stock, by size</th></tr>
+                <tr><th scope="col" class="c">S</th><th scope="col" class="c">M</th><th scope="col" class="c">L</th><th scope="col" class="c">XL</th><th scope="col" class="c">XXL</th></tr>
               </thead>
               <tbody>
-                <tr class="current"><td>Green <span class="tag">input product</span></td><td>$21.84</td><td class="strike">$34.11</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td></tr>
-                <tr><td>Light Wash</td><td>$12.68</td><td class="strike">$20.24</td><td class="s smid">15</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td></tr>
-                <tr><td>Dark Wash</td><td>$15.45</td><td class="strike">$24.62</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s smid">17</td></tr>
-                <tr><td>Grey</td><td>$20.26</td><td class="strike">$32.70</td><td class="s smid">13</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s0">0</td></tr>
-                <tr><td>Khaki</td><td>$19.40</td><td class="strike">$34.38</td><td class="s smid">11</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s0">0</td></tr>
-                <tr><td>Zebra Print</td><td>$13.91</td><td class="strike">$25.09</td><td class="s slow">3</td><td class="s s0">0</td><td class="s slow">1</td><td class="s slow">3</td><td class="s smid">6</td></tr>
-                <tr><td>Green Apricot Camouflage</td><td>$14.74</td><td class="strike">$26.47</td><td class="s slow">4</td><td class="s slow">1</td><td class="s s0">0</td><td class="s slow">1</td><td class="s smid">11</td></tr>
-                <tr><td>Green Light Apricot Camo</td><td>$11.35</td><td class="strike">$20.48</td><td class="s slow">3</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s slow">3</td></tr>
-                <tr><td>Branch Pattern</td><td>$15.84</td><td class="strike">$28.27</td><td class="s slow">5</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s slow">1</td></tr>
-                <tr><td>Leopard Print</td><td>$16.66</td><td class="strike">$29.75</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s slow">5</td></tr>
+                <tr class="current"><td>Green <span class="tag">input product</span></td><td>$21.84</td><td class="strike wascol">$34.11</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td></tr>
+                <tr><td>Light Wash</td><td>$12.68</td><td class="strike wascol">$20.24</td><td class="s smid">15</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td></tr>
+                <tr><td>Dark Wash</td><td>$15.45</td><td class="strike wascol">$24.62</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s smid">17</td></tr>
+                <tr><td>Grey</td><td>$20.26</td><td class="strike wascol">$32.70</td><td class="s smid">13</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s0">0</td></tr>
+                <tr><td>Khaki</td><td>$19.40</td><td class="strike wascol">$34.38</td><td class="s smid">11</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s20">20+</td><td class="s s0">0</td></tr>
+                <tr><td>Zebra Print</td><td>$13.91</td><td class="strike wascol">$25.09</td><td class="s slow">3</td><td class="s s0">0</td><td class="s slow">1</td><td class="s slow">3</td><td class="s smid">6</td></tr>
+                <tr><td>Green Apricot Camouflage</td><td>$14.74</td><td class="strike wascol">$26.47</td><td class="s slow">4</td><td class="s slow">1</td><td class="s s0">0</td><td class="s slow">1</td><td class="s smid">11</td></tr>
+                <tr><td>Green Light Apricot Camo</td><td>$11.35</td><td class="strike wascol">$20.48</td><td class="s slow">3</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s slow">3</td></tr>
+                <tr><td>Branch Pattern</td><td>$15.84</td><td class="strike wascol">$28.27</td><td class="s slow">5</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s slow">1</td></tr>
+                <tr><td>Leopard Print</td><td>$16.66</td><td class="strike wascol">$29.75</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s s0">0</td><td class="s slow">5</td></tr>
               </tbody>
             </table>
           </div>
           <div class="legend">
-            <span><i class="sw s0"></i>Sold out</span>
-            <span><i class="sw slow"></i>1 to 5 left</span>
-            <span><i class="sw smid"></i>6 to 19</span>
-            <span><i class="sw s20"></i>20+</span>
+            <span><i class="sw s0"></i>0 units (sold out)</span>
+            <span><i class="sw slow"></i>1 to 5 units left</span>
+            <span><i class="sw smid"></i>6 to 19 units</span>
+            <span><i class="sw s20"></i>20+ = 20 or more units</span>
           </div>
-          <p class="more">+ 11 more colors in the same result, each with its own SKU, price and stock per size. SHEIN reports stock up to 20 per size in each store, so 20 means 20 or more.</p>
+          <p class="more">+ 11 more colors in the same result, each with its own SKU, price and stock per size. The numbers are units in stock. SHEIN reports stock up to 20 units per size in each store, so 20+ means 20 or more units.</p>
 
           <details class="raw">
             <summary>See the raw JSON</summary>
