@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHEIN Price Tracker: Track SHEIN Prices and Discounts Daily | SHEIN Scraper</title>
-<meta name="description" content="Track SHEIN sale prices, original prices and discounts every day across 11 SHEIN stores. What gets recorded, a real example, setup steps and what it costs.">
+<meta name="description" content="Track SHEIN sale prices, original prices and discounts every day across 5 European SHEIN stores. What gets recorded, a real example, setup steps and what it costs.">
 <meta name="author" content="Ahmad Basher">
 <link rel="canonical" href="https://ahmadbackend.github.io/shein-price-tracker/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Track SHEIN prices and discounts every day">
-<meta property="og:description" content="Track SHEIN sale prices, original prices and discounts every day across 11 SHEIN stores. What gets recorded, a real example, setup steps and what it costs.">
+<meta property="og:description" content="Track SHEIN sale prices, original prices and discounts every day across 5 European SHEIN stores. What gets recorded, a real example, setup steps and what it costs.">
 <meta property="og:url" content="https://ahmadbackend.github.io/shein-price-tracker/">
 <meta property="og:image" content="https://ahmadbackend.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
     {
       "@type": "Article",
       "headline": "Track SHEIN prices and discounts every day",
-      "description": "Track SHEIN sale prices, original prices and discounts every day across 11 SHEIN stores. What gets recorded, a real example, setup steps and what it costs.",
+      "description": "Track SHEIN sale prices, original prices and discounts every day across 5 European SHEIN stores. What gets recorded, a real example, setup steps and what it costs.",
       "url": "https://ahmadbackend.github.io/shein-price-tracker/",
       "datePublished": "2026-12-10",
       "dateModified": "2026-12-10",
@@ -70,7 +70,7 @@
           "name": "Which SHEIN stores are supported?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "11 stores, including France (the default), Italy, the UK, Germany, Spain, Mexico, Brazil, the Middle East and Japan. Set the store with the region field. The US store is not available at the moment."
+            "text": "5 European stores: France (the default), Italy, the UK, Germany and Spain. Set the store with the region field. Other SHEIN stores (US, Latin America, the Middle East and Asia) are not available at the moment."
           }
         },
         {
@@ -113,7 +113,7 @@
   <div class="wrap article">
     <p class="crumbs"><a href="/">Home</a> › <a href="/#guides">Guides</a> › Track SHEIN prices and discounts every day</p>
     <h1>Track SHEIN prices and discounts every day</h1>
-    <p class="lead">Put the SHEIN Scraper on a daily schedule and you get a price record for the products and categories you care about: sale price, original price and discount, in any of 11 SHEIN stores.</p>
+    <p class="lead">Put the SHEIN Scraper on a daily schedule and you get a price record for the products and categories you care about: sale price, original price and discount, in any of 5 European SHEIN stores.</p>
 
     <h2>Why track each color separately</h2>
     <p>On SHEIN, colors of the same product often have different prices. In one early December 2026 run of a single pair of jeans from the SHEIN US store (before it was paused), the 21 colors ranged from <strong>$9.81 to $21.84</strong>, more than double from cheapest to most expensive. A tracker that records one price per product misses that. The SHEIN Scraper records the price of every color.</p>
@@ -167,11 +167,11 @@
     <p>The SHEIN Scraper starts at $5.00 per 1,000 products in lite mode. Tracking 200 products once a day is about 6,000 products a month, so about $30 a month at that rate, plus your Apify plan. Apify's free plan includes monthly usage credit, which covers a small test.</p>
 
     <h2>Compare prices across SHEIN stores</h2>
-    <p>Run the same category with a different <code>region</code> and compare <code>sale_price_usd</code>. SHEIN sets prices per store, so the same product can cost a different amount in France, Italy, the UK or the Middle East.</p>
+    <p>Run the same category with a different <code>region</code> and compare <code>sale_price_usd</code>. SHEIN sets prices per store, so the same product can cost a different amount in France, Italy, Germany or the UK.</p>
 
     <h2 id="faq">FAQ</h2>
 <details><summary>Does it keep a price history?</summary><p>Each scheduled run is saved as its own dataset. Join the runs on <code>goods_id</code> to get the price history of each product.</p></details>
-<details><summary>Which SHEIN stores are supported?</summary><p>11 stores, including France (the default), Italy, the UK, Germany, Spain, Mexico, Brazil, the Middle East and Japan. Set the store with the <code>region</code> field. The US store is not available at the moment.</p></details>
+<details><summary>Which SHEIN stores are supported?</summary><p>5 European stores: France (the default), Italy, the UK, Germany and Spain. Set the store with the <code>region</code> field. Other SHEIN stores (US, Latin America, the Middle East and Asia) are not available at the moment.</p></details>
 <details><summary>Can I get an alert when a price drops?</summary><p>Yes, with a webhook or an integration such as Zapier or Make that compares today's price with the last run. I can also set this up as a ready feed.</p></details>
 <details><summary>Is there an API?</summary><p>Yes. Every run can be started and read through the Apify API. The SHEIN API is also on <a href="https://rapidapi.com/AhmedMousa-EVSfpjVSO/api/shein-scraper1">RapidAPI</a>.</p></details>
 
