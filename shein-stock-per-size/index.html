@@ -27,7 +27,7 @@
       "description": "Get SHEIN units in stock for every size of every color from one product URL. A real example, the JSON fields, what 20+ means, and how to track stock daily.",
       "url": "https://ahmadbackend.github.io/shein-stock-per-size/",
       "datePublished": "2026-12-10",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-13",
       "image": "https://ahmadbackend.github.io/og-image.png",
       "author": {
         "@type": "Person",
@@ -182,12 +182,12 @@
     <h2>How to get it</h2>
     <ol>
       <li>Open the <a href="https://apify.com/crawling-hulk/shein-scraper">SHEIN Scraper on Apify</a>.</li>
-      <li>Paste one or more product URLs and set the detail mode to <code>full</code>.</li>
+      <li>Paste a product URL and set the detail level to <code>full</code> (full is the default).</li>
       <li>Pick the SHEIN store with <code>region</code> and press Start.</li>
       <li>Download the result as JSON, CSV or Excel, or read it through the API.</li>
     </ol>
 <pre><code>{
-  "inputs": ["https://fr.shein.com/product-p-141323652.html"],
+  "input": "https://fr.shein.com/product-p-141323652.html",
   "detail": "full",
   "region": "fr"
 }</code></pre>

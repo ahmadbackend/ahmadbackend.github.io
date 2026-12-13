@@ -27,7 +27,7 @@
       "description": "Track SHEIN sale prices, original prices and discounts every day across 5 European SHEIN stores. What gets recorded, a real example, setup steps and what it costs.",
       "url": "https://ahmadbackend.github.io/shein-price-tracker/",
       "datePublished": "2026-12-10",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-13",
       "image": "https://ahmadbackend.github.io/og-image.png",
       "author": {
         "@type": "Person",
@@ -157,14 +157,16 @@
       <li><strong>Send the data where you work:</strong> Google Sheets, a webhook, Zapier, Make or n8n, or read each run through the API.</li>
     </ol>
 <pre><code>{
-  "inputs": ["https://fr.shein.com/Women-Jeans-c-1934.html"],
+  "input": "https://fr.shein.com/Women-Jeans-c-1934.html",
   "region": "fr",
-  "maxPages": 5,
-  "maxItems": 200
+  "detail": "lite",
+  "sort": "price_asc"
 }</code></pre>
+    <p class="small muted">Each run takes one <code>input</code> and returns one page of the feed. Step through the rest with the <code>page</code> field, and add <code>attr_ids</code>, <code>min_price</code> or <code>max_price</code> to track only part of a category.</p>
 
     <h2>What it costs</h2>
     <p>The SHEIN Scraper starts at $5.00 per 1,000 products in lite mode. Tracking 200 products once a day is about 6,000 products a month, so about $30 a month at that rate, plus your Apify plan. Apify's free plan includes monthly usage credit, which covers a small test.</p>
+    <p>Lite detail counts as one unit per product, full detail (with per-size stock) as two. Only products returned with a real price are billed, so a product priced <code>estimated</code> because its live price was unreachable costs nothing. For price tracking, lite is usually all you need.</p>
 
     <h2>Compare prices across SHEIN stores</h2>
     <p>Run the same category with a different <code>region</code> and compare <code>sale_price_usd</code>. SHEIN sets prices per store, so the same product can cost a different amount in France, Italy, Germany or the UK.</p>
