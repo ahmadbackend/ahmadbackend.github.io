@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filter SHEIN by Size, Color and Price (attr_ids) | SHEIN Scraper</title>
+<meta name="description" content="Filter the SHEIN Scraper by size, color, material and price with SHEIN attribute ids. The id format, a size-id table, worked examples, and sort by price.">
+<meta name="author" content="Ahmad Basher">
+<link rel="canonical" href="https://ahmadbackend.github.io/shein-filter-by-size-color/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Filter SHEIN by size, color and price">
+<meta property="og:description" content="Filter the SHEIN Scraper by size, color, material and price with SHEIN attribute ids. The id format, a size-id table, worked examples, and sort by price.">
+<meta property="og:url" content="https://ahmadbackend.github.io/shein-filter-by-size-color/">
+<meta property="og:image" content="https://ahmadbackend.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ahmadbackend.github.io/og-image.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Filter SHEIN by size, color and price",
+      "description": "Filter the SHEIN Scraper by size, color, material and price with SHEIN attribute ids. The id format, a size-id table, worked examples, and sort by price.",
+      "url": "https://ahmadbackend.github.io/shein-filter-by-size-color/",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "image": "https://ahmadbackend.github.io/og-image.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ahmadbackend.github.io/#me",
+        "name": "Ahmad Basher",
+        "url": "https://ahmadbackend.github.io/"
+      },
+      "about": "Filtering SHEIN product data by attribute"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ahmadbackend.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Filter SHEIN by size, color and price", "item": "https://ahmadbackend.github.io/shein-filter-by-size-color/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where do I find a SHEIN attribute id?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Open the SHEIN category page in your browser, tick the filters you want (a size, a color), and copy the attr_ids value from the page URL. Each id has the shape node_value, for example 87_1003446 for size 8XL. The id vocabulary differs per category, so take the ids from the category you are scraping." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I filter by size name, like XL, instead of an id?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Only ids are applied. Display names such as XL or Pink cannot be resolved and are reported back as unsupported rather than silently ignored. If you want a dropdown of names, map each name to its id yourself." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my filter return only one product?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A small count can be correct. For example, size XL (87_754) on a Plus-Size category returns a single product, because plus sizes run 0XL to 8XL and plain XL is a different sizing system. A count of 1 is the honest answer, not a truncated page." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does filtering work on SHEIN Picks or curated pages?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Filtering needs a searchable keyword or category. SHEIN Picks (shein-picks.html) and curated list tabs (…-list-<id>.html) are named with brand phrases that return no products when filtered, so the filter is reported but not applied. Use a keyword or category URL instead." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmad Basher</a>
+    <nav>
+      <a href="/#shein">SHEIN Scraper</a>
+      <a href="/#1688">1688 Scraper</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#custom">Custom scraping</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap article">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/#guides">Guides</a> › Filter SHEIN by size, color and price</p>
+    <h1>Filter SHEIN by size, color and price</h1>
+    <p class="lead">Scrape only the part of a SHEIN category you care about. The SHEIN Scraper takes the same attribute filters SHEIN uses on its own category pages, plus a price range and a sort order, so you pull back a focused set instead of a whole category.</p>
+
+    <h2>How the filter ids work</h2>
+    <p>SHEIN filters are ids, not words. Every id has the shape <code>node_value</code>: the <strong>node</strong> is the attribute (size, color, material) and the <strong>value</strong> is the choice inside it. For example <code>87_1003446</code> means node 87 (Size), value 8XL. Pass one or more ids in <code>attrIds</code>. Join several with <code>-</code> and they combine with AND, so <code>87_13-27_513</code> means "size 2XL <em>and</em> that color".</p>
+    <p class="callout">Use ids, never names. <code>XL</code>, <code>Pink</code> and other display names cannot be resolved; the scraper reports them back as unsupported rather than quietly dropping them, so you always know what was applied.</p>
+
+    <h2>The attribute nodes</h2>
+    <p>On a clothing category the common nodes are:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Node</th><th scope="col">Attribute</th><th scope="col">Node</th><th scope="col">Attribute</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">87</td><td>Size</td><td class="mono">109</td><td>Type</td></tr>
+          <tr><td class="mono">27</td><td>Color</td><td class="mono">101</td><td>Style</td></tr>
+          <tr><td class="mono">31</td><td>Details</td><td class="mono">66</td><td>Neckline</td></tr>
+          <tr><td class="mono">160</td><td>Material</td><td class="mono">90</td><td>Sleeve Length</td></tr>
+          <tr><td class="mono">73</td><td>Pattern</td><td class="mono">54</td><td>Length</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Size ids</h2>
+    <p>Size (node 87) is the attribute people filter on most. These ids are verified against products' own size lists:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Id</th><th scope="col">Size</th><th scope="col">Id</th><th scope="col">Size</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">87_754</td><td>XL (standard sizing)</td><td class="mono">87_32</td><td>4XL</td></tr>
+          <tr><td class="mono">87_1</td><td>0XL</td><td class="mono">87_35</td><td>5XL</td></tr>
+          <tr><td class="mono">87_4</td><td>1XL</td><td class="mono">87_1003444</td><td>6XL</td></tr>
+          <tr><td class="mono">87_13</td><td>2XL</td><td class="mono">87_1003445</td><td>7XL</td></tr>
+          <tr><td class="mono">87_24</td><td>3XL</td><td class="mono">87_1003446</td><td>8XL</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Color and the other nodes use the same <code>node_value</code> shape (for example <code>27_513</code>), but the value ids differ from one category to the next.</p>
+
+    <h2>Where the ids come from</h2>
+    <p>You don't have to guess them. Open the SHEIN category page in your browser, tick the filters you want, and copy the <code>attr_ids</code> part straight out of the page URL. Those are exactly the ids to pass to the scraper. Because the value ids differ per category, take them from the same category you plan to scrape.</p>
+
+    <h2>A worked example</h2>
+    <p>Scrape Plus-Size Dresses, size 8XL only, and sort cheapest first:</p>
+<pre><code>{
+  "input": "https://fr.shein.com/Plus-Size-Dresses-c-1889.html",
+  "region": "fr",
+  "attrIds": "87_1003446",
+  "sort": "price_asc"
+}</code></pre>
+    <p>Or search by keyword, take sizes 6XL and 7XL, and cap the price:</p>
+<pre><code>{
+  "input": "plus size dresses",
+  "region": "fr",
+  "attrIds": "87_1003444-87_1003445",
+  "maxPrice": 20
+}</code></pre>
+    <p class="small muted">In the Apify actor the fields are <code>attrIds</code>, <code>minPrice</code> and <code>maxPrice</code>. If you call the API directly, the query parameters are <code>attr_ids</code>, <code>min_price</code> and <code>max_price</code>; you can also put them inside a pasted category URL, and an explicit parameter wins over one in the URL.</p>
+
+    <h2>You can see what was applied</h2>
+    <p>Every response tells you which filters took effect and which did not, so a filter is never silently dropped or silently forwarded:</p>
+<pre><code>{
+  "count": 15,
+  "total_available": 7776,
+  "applied_filters":     ["attr_ids", "max_price"],
+  "unsupported_filters": ["attr_values"]
+}</code></pre>
+    <p>If you send a name instead of an id, or a filter SHEIN doesn't accept on that page, it shows up in <code>unsupported_filters</code> rather than changing your result.</p>
+
+    <h2>Price range and sort</h2>
+    <ul>
+      <li><strong>Price range.</strong> <code>minPrice</code> and <code>maxPrice</code> match against the real listing prices, so you can pull, say, dresses under €20.</li>
+      <li><strong>Sort.</strong> <code>sort</code> takes <code>price_asc</code>, <code>price_desc</code> or <code>default</code> (SHEIN's own order). Cheapest-first is handy when you only want the budget end of a category.</li>
+    </ul>
+
+    <h2>Two things to expect</h2>
+    <ul>
+      <li><strong>A small filtered count is correct.</strong> Size XL (<code>87_754</code>) on Plus-Size Dresses returns a single product, because plus sizes run 0XL to 8XL and plain XL is a different system. A count of 1 is the honest answer, not a cut-off page.</li>
+      <li><strong>Not on curated pages.</strong> Filtering needs a keyword or a category. SHEIN Picks (<code>shein-picks.html</code>) and curated list tabs (<code>…-list-&lt;id&gt;.html</code>) can't be filtered, so paste a keyword or a normal category URL instead.</li>
+    </ul>
+
+    <h2 id="faq">FAQ</h2>
+<details><summary>Where do I find a SHEIN attribute id?</summary><p>Open the SHEIN category page in your browser, tick the filters you want, and copy the <code>attr_ids</code> value from the page URL. Each id has the shape <code>node_value</code>, for example <code>87_1003446</code> for size 8XL. The id vocabulary differs per category, so take the ids from the category you are scraping.</p></details>
+<details><summary>Can I filter by size name, like XL, instead of an id?</summary><p>No. Only ids are applied. Display names such as XL or Pink cannot be resolved and are reported back as unsupported rather than silently ignored. If you want a dropdown of names, map each name to its id yourself.</p></details>
+<details><summary>Why did my filter return only one product?</summary><p>A small count can be correct. For example, size XL (<code>87_754</code>) on a Plus-Size category returns a single product, because plus sizes run 0XL to 8XL and plain XL is a different sizing system. A count of 1 is the honest answer, not a truncated page.</p></details>
+<details><summary>Does filtering work on SHEIN Picks or curated pages?</summary><p>No. Filtering needs a searchable keyword or category. SHEIN Picks (<code>shein-picks.html</code>) and curated list tabs (<code>…-list-&lt;id&gt;.html</code>) are named with brand phrases that return no products when filtered, so the filter is reported but not applied. Use a keyword or category URL instead.</p></details>
+
+    <div class="cta">
+      <h2>Need this as a ready data feed?</h2>
+      <p>I build and run the SHEIN and 1688 scrapers. If you want a scheduled feed, a higher volume plan, or a scraper for another site, send me a message.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">Contact me on LinkedIn</a>
+        <a class="btn ghost" href="https://apify.com/crawling-hulk/shein-scraper">Open the SHEIN Scraper</a>
+      </div>
+    </div>
+
+    <h2>More guides</h2>
+    <div class="guides">
+<a class="guide" href="/shein-stock-per-size/"><strong>SHEIN stock per size</strong><span>Units in stock for every size of every color, from one product URL.</span></a>
+<a class="guide" href="/shein-price-tracker/"><strong>SHEIN price tracker</strong><span>Track sale price, original price and discount every day.</span></a>
+<a class="guide" href="/1688-price-tiers/"><strong>1688 price tiers</strong><span>Wholesale quantity discounts as structured data.</span></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="https://apify.com/crawling-hulk/shein-scraper">SHEIN Scraper</a>
+      <a href="https://apify.com/crawling-hulk/1688-scraper">1688 Scraper</a>
+      <a href="https://rapidapi.com/AhmedMousa-EVSfpjVSO/api/shein-scraper1">SHEIN API on RapidAPI</a>
+      <a href="https://github.com/ahmadbackend">GitHub</a>
+      <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">LinkedIn</a>
+    </p>
+    <p>Independent tools, not affiliated with or endorsed by SHEIN or Alibaba Group. © 2026 Ahmad Basher.</p>
+  </div>
+</footer>
+</body>
+</html>
