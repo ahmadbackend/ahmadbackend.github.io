@@ -41,7 +41,7 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Web",
       "url": "https://apify.com/crawling-hulk/shein-scraper",
-      "description": "Scrape SHEIN by keyword, category or product URL across 5 European stores. Sale and original prices, discounts, USD price, variants, stock per size, ratings and product URLs.",
+      "description": "Scrape SHEIN by keyword, category or product URL across 5 European stores. Sale and original prices, discounts, USD price, variants, stock per size, ratings and product URLs. Filter by size, color and other attributes, set a price range, and sort by price.",
       "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "USD", "description": "From $5.00 per 1,000 lite products" },
       "author": { "@id": "https://ahmadbackend.github.io/#me" }
     },
@@ -71,7 +71,22 @@
         {
           "@type": "Question",
           "name": "How much does it cost?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Both actors are pay-per-result on Apify, from $5.00 per 1,000 results. Apify's free plan includes monthly usage credit, which is enough to test them. For a custom plan, such as higher volumes or a scheduled data feed, contact Ahmad Basher on LinkedIn." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Both actors are pay-per-result on Apify, from $5.00 per 1,000 results. Apify's free plan includes monthly usage credit, which is enough to test them. For SHEIN, lite detail counts as one unit per product and full detail as two, and only products returned with a real price are billed. For a custom plan, such as higher volumes or a scheduled data feed, contact Ahmad Basher on LinkedIn." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I filter SHEIN by size, color or price?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pass SHEIN attribute ids (for a size, color, style and so on) in attr_ids, set min_price and max_price, and sort by price. Use ids, not names: open a filtered category page on SHEIN and copy the attr_ids from its URL. Filtering needs a keyword or category input and is not available on SHEIN Picks or curated list pages. A filtered result can be small and still be correct: one size on a plus-size category can legitimately return a single product." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why doesn't my result match SHEIN's page exactly?",
+          "acceptedAnswer": { "@type": "Answer", "text": "SHEIN returns a different, differently ordered set of products for the same URL on each request, ordered by its own merchandising rules. The scraper reports the feed as it comes, so the order and the exact set will not match the storefront product-for-product, and a product missing from one run is not necessarily out of stock. The page field is a stable window into the feed." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the prices the real SHEIN prices?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Prices come from SHEIN's live listing feed, so they are the real shop prices. When a real price can't be reached, that product is labelled estimated and is never billed, so you only pay for products priced from the live listing." }
         },
         {
           "@type": "Question",
@@ -277,6 +292,7 @@
           <ul>
             <li>Sale price, original price, discount and price in USD</li>
             <li>Stock count for every size of every color</li>
+            <li>Filter by size, color and other attributes, set a price range, and sort by price</li>
             <li>Ratings, images, category and product URL</li>
             <li>Export to Excel, CSV or JSON, or call it from your code</li>
           </ul>
@@ -517,10 +533,10 @@
 
     <section aria-labelledby="api">
       <h2 id="api">Call it from your code</h2>
-      <p class="section-lead">Both scrapers run through the Apify API, so you can start a run and fetch the results with one request. Replace the token with your own Apify API token.</p>
+      <p class="section-lead">Both scrapers run through the Apify API, so you can start a run and fetch the results with one request. Each run takes one <code>input</code> (a URL or a keyword); step through the feed with <code>page</code>. Replace the token with your own Apify API token.</p>
 <pre><code>curl -X POST "https://api.apify.com/v2/acts/crawling-hulk~shein-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"inputs": ["https://fr.shein.com/Women-Jeans-c-1934.html"], "region": "fr", "maxItems": 20}'</code></pre>
+  -d '{"input": "https://fr.shein.com/Women-Jeans-c-1934.html", "region": "fr", "detail": "lite", "sort": "price_asc"}'</code></pre>
       <p class="section-lead">For the 1688 Scraper, use <code>crawling-hulk~1688-scraper</code> in the same URL and the input shown on its Apify page.</p>
     </section>
 
@@ -565,11 +581,23 @@
       </details>
       <details>
         <summary>How much does it cost?</summary>
-        <p>Both scrapers are pay-per-result on Apify, from $5.00 per 1,000 results. Apify's free plan includes monthly usage credit, which is enough to test them. Need a custom plan, such as higher volumes or a scheduled data feed? <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">Contact me on LinkedIn</a>.</p>
+        <p>Both scrapers are pay-per-result on Apify, from $5.00 per 1,000 results. Apify's free plan includes monthly usage credit, which is enough to test them. For SHEIN, lite detail counts as one unit per product and full detail as two, and only products returned with a real price are billed. Need a custom plan, such as higher volumes or a scheduled data feed? <a href="https://www.linkedin.com/in/ahmad-basher-5280bb385/">Contact me on LinkedIn</a>.</p>
+      </details>
+      <details>
+        <summary>Can I filter SHEIN by size, color or price?</summary>
+        <p>Yes. Pass SHEIN attribute ids (for a size, color, style and so on) in <code>attr_ids</code>, set <code>min_price</code> and <code>max_price</code>, and sort by price. Use ids, not names: open a filtered category page on SHEIN and copy the <code>attr_ids</code> from its URL. Filtering needs a keyword or category input and is not available on SHEIN Picks or curated list pages. A filtered result can be small and still be correct: one size on a plus-size category can legitimately return a single product.</p>
       </details>
       <details>
         <summary>Which input is fastest for SHEIN?</summary>
         <p>A category URL. Keyword searches can span several categories and take longer, so use category URLs for large or scheduled runs.</p>
+      </details>
+      <details>
+        <summary>Why doesn't my result match SHEIN's page exactly?</summary>
+        <p>SHEIN returns a different, differently ordered set of products for the same URL on each request, ordered by its own merchandising rules. The scraper reports the feed as it comes, so the order and the exact set will not match the storefront product-for-product, and a product missing from one run is not necessarily out of stock. The <code>page</code> field is a stable window into the feed.</p>
+      </details>
+      <details>
+        <summary>Are the prices the real SHEIN prices?</summary>
+        <p>Yes. Prices come from SHEIN's live listing feed, so they are the real shop prices. When a real price can't be reached, that product is labelled <code>estimated</code> and is never billed, so you only pay for products priced from the live listing.</p>
       </details>
       <details>
         <summary>Can you build a scraper for another site?</summary>
